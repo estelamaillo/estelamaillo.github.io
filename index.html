@@ -93,7 +93,7 @@ h3,.passo h2.tit{font-size:clamp(2.5rem,4.6vw,4.9rem);font-weight:310}
 .feito{font-family:"Source Serif 4",Georgia,serif;font-weight:380;font-size:clamp(1.0625rem,min(1.5vw,2.75svh),1.95rem);line-height:1.3;text-wrap:pretty}
 html:not(.sem3d) .anda .fila{display:block;position:relative;overflow:hidden;height:var(--ac);padding:0;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
 html:not(.sem3d) .anda .fila li{position:absolute;inset:1px auto 1px 0;will-change:transform}
-html:not(.sem3d) .anda .fila i{display:block;flex:none;height:100%;aspect-ratio:1}
+html:not(.sem3d) .anda .fila i{display:block;flex:none;height:min(100%,10.5vw);aspect-ratio:1}
 .fila:focus-visible{outline-offset:-2px}
 .fila:active{cursor:grabbing}
 @media (hover:hover){.fila li:hover{border-color:var(--acento)}}
@@ -120,6 +120,7 @@ html:not(.sem3d) .anda .fila i{display:block;flex:none;height:100%;aspect-ratio:
   .cargo{font-size:1.4rem}
   h3,.passo h2.tit{font-size:min(9.2vw,5svh)}
   .tx{font-size:min(1.1875rem,2.7svh,5.3vw);line-height:1.34}
+  .passo.longo>div{padding-top:45svh}.longo .tx{font-size:min(1.0625rem,2.45svh,4.8vw)}
   .meta,.grupo{font-size:1.0625rem}
   .form li{padding-block:8px}
   #formacao .passo>div{padding-top:47svh}
@@ -135,7 +136,7 @@ html:not(.sem3d) .anda .fila i{display:block;flex:none;height:100%;aspect-ratio:
   .fila li{flex-direction:column;align-items:flex-start;gap:10px;padding:14px 16px}
   html:not(.sem3d) .anda .fila i{height:auto;flex:1 1 0;min-height:0}
   .fila div{flex:none}
-  .feito{font-size:min(1.25rem,2.75svh)}
+  .feito{font-size:min(1.1875rem,2.55svh)}
 }
 @media (min-width:560px) and (max-width:1000px) and (orientation:landscape){
   .passo>div,.passo.dir>div,.passo:first-child>div,#formacao .passo>div,#contato .passo>div{width:46vw;justify-content:center;padding:46px 0 10px;gap:min(.75rem,2svh)}
@@ -143,7 +144,7 @@ html:not(.sem3d) .anda .fila i{display:block;flex:none;height:100%;aspect-ratio:
   h1{font-size:min(7vw,16svh)}
   .cargo{font-size:min(1.4rem,6svh)}
   h3,.passo h2.tit{font-size:min(5vw,10svh)}
-  .tx{font-size:clamp(.9375rem,4.5svh,1.1875rem);line-height:1.34}
+  .tx{font-size:clamp(.9375rem,4.5svh,1.1875rem);line-height:1.34}.longo .tx{font-size:clamp(.875rem,3.9svh,1.125rem)}
   .meta,.grupo{font-size:min(1.0625rem,4.3svh)}
   .form li{padding-block:min(8px,1svh)}
   .form.tx{font-size:clamp(.875rem,4.1svh,1.1875rem)}
@@ -195,15 +196,18 @@ html:not(.sem3d) .anda .fila i{display:block;flex:none;height:100%;aspect-ratio:
   .meta{display:inline;color:#5b5f4b;margin-left:2.5mm}
   .tx,.meta,.form li{font-size:9.7pt;line-height:1.32}
   #perfil .tx{margin:0}
-  #projetos .passo>div{display:grid!important;grid-template-columns:1fr 1fr;gap:1.1mm 8mm}
+  main{display:flex;flex-direction:column}
+  #projetos{order:9;break-before:page}
+  #projetos .passo{break-inside:auto}
+  #projetos .passo>div{display:grid!important;grid-template-columns:1fr 1fr;gap:0 9mm;align-items:start}
   .cab{display:block;grid-column:1/-1;padding:0}.pausa{display:none}
-  .gp{display:contents}.gp .grupo{display:none}#projetos h2.tit{margin-bottom:.5mm}
-  html .fila,html:not(.sem3d) .anda .fila{display:contents;height:auto;padding:0}
-  html .fila li,html:not(.sem3d) .anda .fila li{display:none;position:static;transform:none!important;width:auto;border:0;padding:0}
-  html .fila li.pdf,html:not(.sem3d) .anda .fila li.pdf{display:block}
+  .cab::before{content:"Estela Maillo Horta, analista de negócios";font-size:9.6pt;color:#5b5f4b}
+  .gp{display:block}.gp .grupo{display:block;font:600 11pt/1.3 "Source Sans 3",sans-serif;color:#23271d;margin:0 0 2mm;padding:0}
+  html .fila,html:not(.sem3d) .anda .fila{display:block;height:auto;padding:0;overflow:visible;-webkit-mask-image:none;mask-image:none}
+  html .fila li,html:not(.sem3d) .anda .fila li{display:block;position:static;transform:none!important;width:auto;border:0;padding:0;margin:0 0 2.5mm;break-inside:avoid}
   html .fila i,html:not(.sem3d) .anda .fila i{display:none}
-  .ramo,.feito{display:inline;font:400 9.7pt/1.3 "Source Sans 3",sans-serif;color:#23271d;margin:0}
-  .ramo{font-weight:600}.ramo::after{content:". "}
+  .ramo{font:400 9pt/1.25 "Source Sans 3",sans-serif;color:#6a4d14;margin:0}
+  .feito{font:400 10pt/1.32 "Source Sans 3",sans-serif;color:#23271d;margin:0}
   .form{display:grid;grid-template-columns:1fr 1fr;gap:1mm 8mm}
   .form li{padding:0}.form li+li{border:0}.form b{display:block}
 }
@@ -235,43 +239,50 @@ html:not(.sem3d) .anda .fila i{display:block;flex:none;height:100%;aspect-ratio:
 <section id="projetos" aria-label="Projetos realizados"><div class="passo esteira g1"><div>
   <div class="cab"><h2 class="tit">Projetos realizados</h2><button type="button" class="pausa">Pausar</button></div>
   <div class="gp"><h3 class="grupo">Em empresas</h3><ul class="fila" aria-label="Projetos em empresas">
-    <li class=pdf><i></i><div><p class="ramo">Construção civil</p><p class="feito">Organização do sistema de gestão da qualidade em obra atrasada</p></div></li>
-    <li class=pdf><i></i><div><p class="ramo">Construção civil</p><p class="feito">Padronização do sistema de compras em construtora</p></div></li>
-    <li class=pdf><i></i><div><p class="ramo">Energia</p><p class="feito">Padronização de ferramentas de cálculo para projetos de múltiplas disciplinas</p></div></li>
-    <li class=pdf><i></i><div><p class="ramo">Energia</p><p class="feito">Automação da validação de documentos e dos relatórios para clientes, adotada por todo o setor</p></div></li>
-    <li class=pdf><i></i><div><p class="ramo">Energia</p><p class="feito">Detecção de créditos retroativos em faturas, com abertura de nova frente de receita</p></div></li>
-    <li><i></i><div><p class="ramo">Seguros</p><p class="feito">Criação de ferramenta de controle e gestão de clientes</p></div></li>
-    <li class=pdf><i></i><div><p class="ramo">Diferentes ramos</p><p class="feito">Taxonomia e padronização de nomenclaturas em gestão documental</p></div></li>
-    <li class=pdf><i></i><div><p class="ramo">Seguros</p><p class="feito">Leitura e classificação de acervo digital com inteligência artificial</p></div></li>
-    <li><i></i><div><p class="ramo">Seguros</p><p class="feito">Mapeamento e automação de etapas da cotação e da renovação</p></div></li>
-    <li><i></i><div><p class="ramo">Diferentes ramos</p><p class="feito">Padronização de documentos e criação de modelos</p></div></li>
-    <li><i></i><div><p class="ramo">Energia e empresa júnior</p><p class="feito">Formação das equipes que deram continuidade ao trabalho</p></div></li>
+    <li data-f="selo"><i></i><div><p class="ramo">Construção civil</p><p class="feito">Organização do sistema de gestão da qualidade em obra atrasada</p></div></li>
+    <li data-f="predio"><i></i><div><p class="ramo">Construção civil</p><p class="feito">Controle de conformidade das entregas por unidade, com revisão semanal das correções</p></div></li>
+    <li data-f="carrinho"><i></i><div><p class="ramo">Construção civil</p><p class="feito">Padronização do sistema de compras em construtora</p></div></li>
+    <li data-f="carteira"><i></i><div><p class="ramo">Energia</p><p class="feito">Gestão de carteira de clientes por indicadores, com recomendações de melhoria e alertas de anomalia</p></div></li>
+    <li data-f="barras"><i></i><div><p class="ramo">Energia</p><p class="feito">Restituição expressiva de créditos a clientes pela análise de indicadores, com nova frente de receita</p></div></li>
+    <li data-f="calculadora"><i></i><div><p class="ramo">Energia</p><p class="feito">Padronização de ferramentas de cálculo para projetos de múltiplas disciplinas</p></div></li>
+    <li data-f="engrenagens"><i></i><div><p class="ramo">Energia</p><p class="feito">Automação da validação de documentos e dos relatórios para clientes, adotada por todo o setor</p></div></li>
+    <li data-f="ficha"><i></i><div><p class="ramo">Seguros</p><p class="feito">Criação de ferramenta de controle e gestão de clientes</p></div></li>
+    <li data-f="arvore"><i></i><div><p class="ramo">Diferentes ramos</p><p class="feito">Taxonomia e padronização de nomenclaturas em gestão documental</p></div></li>
+    <li data-f="acervo"><i></i><div><p class="ramo">Seguros</p><p class="feito">Leitura e classificação de acervo digital com inteligência artificial</p></div></li>
+    <li data-f="ciclo"><i></i><div><p class="ramo">Seguros</p><p class="feito">Mapeamento e automação de etapas da cotação e da renovação</p></div></li>
+    <li data-f="modelos"><i></i><div><p class="ramo">Diferentes ramos</p><p class="feito">Padronização de documentos e criação de modelos</p></div></li>
+    <li data-f="equipe"><i></i><div><p class="ramo">Energia e empresa júnior</p><p class="feito">Formação das equipes que deram continuidade ao trabalho</p></div></li>
   </ul></div>
   <div class="gp"><h3 class="grupo">Projetos individuais</h3><ul class="fila" aria-label="Projetos individuais">
-    <li><i></i><div><p class="ramo">Ensino superior</p><p class="feito">Planejamento acadêmico individual para conclusão da graduação</p></div></li>
-    <li><i></i><div><p class="ramo">Atendimento individual</p><p class="feito">Planejamento para entrega de projeto em tempo recorde</p></div></li>
-    <li><i></i><div><p class="ramo">Comércio de equipamentos</p><p class="feito">Levantamento de estoque e sistematização da geração de anúncios</p></div></li>
-    <li><i></i><div><p class="ramo">Comércio de equipamentos</p><p class="feito">Diagnóstico de rotina e orientação em gestão do tempo</p></div></li>
-    <li class=pdf><i></i><div><p class="ramo">Escritório de advocacia</p><p class="feito">Elaboração de projeto completo de organização, padronização e automação</p></div></li>
-    <li><i></i><div><p class="ramo">Atendimento individual</p><p class="feito">Orientação para adoção de sistemas digitais e arquivos em nuvem</p></div></li>
-    <li><i></i><div><p class="ramo">Profissional de saúde</p><p class="feito">Programa de organização da rotina de trabalho</p></div></li>
+    <li data-f="livro"><i></i><div><p class="ramo">Ensino superior</p><p class="feito">Planejamento acadêmico individual para conclusão da graduação</p></div></li>
+    <li data-f="cronometro"><i></i><div><p class="ramo">Atendimento individual</p><p class="feito">Planejamento para entrega de projeto em tempo recorde</p></div></li>
+    <li data-f="bussola"><i></i><div><p class="ramo">Pequenas empresas</p><p class="feito">Desenvolvimento de ferramenta de apoio à decisão, com indicadores de finanças, operação e tempo</p></div></li>
+    <li data-f="canvas"><i></i><div><p class="ramo">Comércio de equipamentos</p><p class="feito">Diagnóstico empresarial, com modelo de negócio, finanças e indicadores</p></div></li>
+    <li data-f="prateleiras"><i></i><div><p class="ramo">Comércio de equipamentos</p><p class="feito">Levantamento de estoque e sistematização da geração de anúncios</p></div></li>
+    <li data-f="ampulheta"><i></i><div><p class="ramo">Comércio de equipamentos</p><p class="feito">Diagnóstico de rotina e orientação em gestão do tempo</p></div></li>
+    <li data-f="balanca"><i></i><div><p class="ramo">Escritório de advocacia</p><p class="feito">Elaboração de projeto completo de organização, padronização e automação</p></div></li>
+    <li data-f="kpi"><i></i><div><p class="ramo">Escritório de advocacia</p><p class="feito">Definição de indicadores de desempenho (KPIs) e rotina de análise</p></div></li>
+    <li data-f="nuvem"><i></i><div><p class="ramo">Atendimento individual</p><p class="feito">Orientação para adoção de sistemas digitais e arquivos em nuvem</p></div></li>
+    <li data-f="pulso"><i></i><div><p class="ramo">Profissional de saúde</p><p class="feito">Programa de organização da rotina de trabalho</p></div></li>
   </ul></div>
 </div></div></section>
 
 <section id="competencias"><h2 class="so">Competências</h2>
 <article class="passo g1"><div><p class="grupo">Competências</p><h3>Análise e diagnóstico</h3><p class="tx">Capacidade de ler dados, contratos e rotinas em profundidade e de localizar a causa de perdas, atrasos e retrabalho.</p></div></article>
+<article class="passo"><div><p class="grupo">Competências</p><h3>Indicadores e metas</h3><p class="tx">Definição e acompanhamento de indicadores financeiros, de prazo, de qualidade e de desempenho, para orientar decisões e prioridades.</p></div></article>
 <article class="passo"><div><p class="grupo">Competências</p><h3>Processos</h3><p class="tx">Experiência em padronizar cálculos, documentos e etapas de trabalho, com critérios que qualquer pessoa da equipe consegue seguir.</p></div></article>
 <article class="passo"><div><p class="grupo">Competências</p><h3>Automação e inteligência artificial</h3><p class="tx">Domínio técnico para conceber soluções digitais próprias, com conferência humana nos pontos críticos.</p></div></article>
 <article class="passo"><div><p class="grupo">Competências</p><h3>Liderança</h3><p class="tx">Habilidade para conduzir e incentivar equipes de perfis variados e para formar quem dá continuidade ao trabalho.</p></div></article>
 <article class="passo"><div><p class="grupo">Competências</p><h3>Comunicação e negociação</h3><p class="tx">Segurança no trato com clientes e fornecedores, em reuniões, visitas e negociações.</p></div></article>
+<article class="passo"><div><p class="grupo">Competências</p><h3>Vendas e relacionamento com clientes</h3><p class="tx">Atuação comercial desde a empresa júnior, em engenharia, energia e seguros, da prospecção à venda e ao acompanhamento do cliente.</p></div></article>
 </section>
 
 <section id="experiencia"><h2 class="so">Experiência</h2>
 <article class="passo dir g1"><div><p class="grupo">Experiência</p><h3>Consultoria em operações</h3><p class="meta">Fundadora, 2025 até hoje</p><p class="tx">Diagnóstico e reorganização de pequenos negócios e escritórios de diferentes ramos.</p></div></article>
-<article class="passo dir"><div><p class="grupo">Experiência</p><h3>Seguros</h3><p class="meta">Gerente de operações, 2024 até hoje</p><p class="tx">Gestão da cotação à renovação de apólices, com simplificação e automação de etapas e acompanhamento da carteira.</p></div></article>
-<article class="passo dir"><div><p class="grupo">Experiência</p><h3>Energia</h3><p class="meta">Projetista e analista técnica, 2022 a 2024</p><p class="tx">Projetos de múltiplas disciplinas, gestão e planejamento de execução de obras e, a convite, gestão de energia, com padronização de cálculos, validação de faturas, relatórios e relação com concessionárias e clientes.</p></div></article>
-<article class="passo dir"><div><p class="grupo">Experiência</p><h3>Construção civil</h3><p class="meta">De estagiária a auxiliar de engenharia, 2021 a 2022</p><p class="tx">Acompanhamento de obras, controle de qualidade, incentivo de equipes e organização do setor de compras.</p></div></article>
-<article class="passo dir"><div><p class="grupo">Experiência</p><h3>Empresa júnior de engenharia</h3><p class="meta">De trainee a diretora-presidente, 2019 a 2021</p><p class="tx">Gestão administrativa, coordenação de projetos, atendimento a clientes e formação da equipe sucessora.</p></div></article>
+<article class="passo dir"><div><p class="grupo">Experiência</p><h3>Seguros</h3><p class="meta">Gerente de operações, 2024 até hoje</p><p class="tx">Vendas e gestão da cotação à renovação de apólices, com simplificação e automação de etapas, acompanhamento da carteira e de indicadores do andamento dos processos.</p></div></article>
+<article class="passo dir longo"><div><p class="grupo">Experiência</p><h3>Energia</h3><p class="meta">Projetista e analista técnica, 2022 a 2024</p><p class="tx">Projetos de múltiplas disciplinas, gestão e planejamento de execução de obras e, a convite, gestão de energia de uma carteira de clientes, com análise de indicadores, recomendação de melhorias, restituição de créditos, padronização de cálculos, validação de faturas, relatórios, apoio comercial e relação com concessionárias e clientes.</p></div></article>
+<article class="passo dir"><div><p class="grupo">Experiência</p><h3>Construção civil</h3><p class="meta">De estagiária a auxiliar de engenharia, 2021 a 2022</p><p class="tx">Acompanhamento de obras, com controle de prazos, inspeção de conformidade por unidade, cobrança de correções às empresas executoras e revisão semanal das entregas, incentivo de equipes e organização do setor de compras.</p></div></article>
+<article class="passo dir"><div><p class="grupo">Experiência</p><h3>Empresa júnior de engenharia</h3><p class="meta">De trainee a diretora-presidente, 2019 a 2021</p><p class="tx">Gestão administrativa, coordenação de projetos, prospecção e atendimento de clientes e formação da equipe sucessora.</p></div></article>
 </section>
 
 <section id="formacao" aria-label="Formação"><div class="passo g1"><div>
@@ -298,7 +309,7 @@ precision highp float;precision highp sampler2DArray;
 layout(location=0) in vec4 aS;
 uniform sampler2DArray uT;
 uniform int uA,uB;uniform float uF,uTempo,uAtA,uAtB,uDpr,uGr,uPasse,uPlano,uBri;
-uniform vec4 uK[18];/* cards: x, y, escala, ordem */uniform vec2 uRes;uniform vec4 uCA,uCB;/* centro x,y, escala, - */uniform vec4 uRA,uRB;/* giro y, giro x */uniform vec3 uPtr;
+uniform vec4 uK[NCARDS];uniform int uM[NCARDS];/* cards: x, y, escala, ordem */uniform vec2 uRes;uniform vec4 uCA,uCB;/* centro x,y, escala, - */uniform vec4 uRA,uRB;/* giro y, giro x */uniform vec3 uPtr;
 out float vB;out float vO;
 const float PI=3.14159265;
 float h1(float n){return fract(sin(n*127.1)*43758.5453);}
@@ -371,17 +382,34 @@ vec4 cena(int k,float t,float at){
   vec4 p=tex(8);p.y+=7.*sin(t*.8);if(p.w<0.){float u=-p.w;float b=.32*sin(t*1.5)*u;p.x+=b*88.;p.z+=.12*sin(t*1.1)*u*70.;p.w=.95;}return p;}
  if(k==14){/* projetos: cada desenho entra disperso e se arruma ao cruzar a tela; devolve posição de tela */
   vec4 p=tex(9);int c=int(p.w);float b=fract(p.w);vec4 K=uK[c];
-  if(b>.15){
-   if(c==3){vec2 o=length(p.xy-vec2(-22.,14.))<44.?vec2(-22.,14.):vec2(37.,-31.);p.xy=o+gira(p.xy-o,t*(o.x<0.?.4:-.6));}
-   if(c==7)b+=.45*exp(-pow((p.y-70.+mod(t*38.,180.))/7.,2.));
-   if(c==8)p.xy=gira(p.xy,-t*.35);
-   if(c==17)b+=.55*exp(-pow((p.x+84.-mod(t*64.,210.))/10.,2.));
-   if(p.z>800.){p.z=0.;if(c==12)p.xy=vec2(0.,-8.)+gira(p.xy-vec2(0.,-8.),-t*1.1);if(c==14){p.y=-fract(s.x+t*.5)*44.;p.x*=.35;}if(c==16)p.y+=5.*sin(t*1.7);}}
+  int M=uM[c];if(b>.15){
+   if(M==1){vec2 o=length(p.xy-vec2(-22.,14.))<44.?vec2(-22.,14.):vec2(37.,-31.);p.xy=o+gira(p.xy-o,t*(o.x<0.?.4:-.6));}
+   if(M==2)b+=.45*exp(-pow((p.y-70.+mod(t*38.,180.))/7.,2.));
+   if(M==3)p.xy=gira(p.xy,-t*.35);
+   if(M==4)b+=.55*exp(-pow((p.x+84.-mod(t*64.,210.))/10.,2.));
+   if(p.z>800.){p.z=0.;if(M==5)p.xy=vec2(0.,-8.)+gira(p.xy-vec2(0.,-8.),-t*1.1);if(M==6){p.y=-fract(s.x+t*.5)*44.;p.x*=.35;}if(M==7)p.y+=5.*sin(t*1.7);
+    if(M==8)p.xy=vec2(0.,-28.)+gira(p.xy-vec2(0.,-28.),-.35-.75*sin(t*.6));if(M==9)p.xy=gira(p.xy,-.5+.45*sin(t*.55)+.12*sin(t*1.9));}}
   float o=suave(0.,1.,K.w*1.7-s.y*.7),a=.30*sin(t*.5+float(c)*1.9);
   vec2 P=vec2(p.x*cos(a),p.y)/(1.+p.x*sin(a)/560.);
   P=mix(vec2(s.x-.5,s.z-.5)*146.+7.*vec2(sin(t+s.w*44.),cos(t*.8+s.x*44.)),P,o);
   P=K.xy+vec2(P.x,-P.y)*K.z;float f=suave(0.,uRes.x*.05,P.x)*suave(0.,uRes.x*.05,uRes.x-P.x);
   return vec4(P,.30+.46*K.z,mix(.08+.20*s.w,b,o)*f);}
+ if(k==15){/* indicadores: mostradores que sobem até a meta */
+  float q=floor(s.x*3.),r=196.-q*47.,al=q<.5?.80:q<1.5?.62:.90,A0=PI*1.10,A1=-PI*.10,v=al*suave(0.,1.7,at-.15-.28*q)+.03*sin(t*.8+q*2.3);vec3 p;float b;
+  if(s.w<.66){float u=s.y,a=mix(A0,A1,u),R=r+(s.z-.5)*24.;p=vec3(cos(a)*R,sin(a)*R-48.,(fract(s.w*71.)-.5)*14.);b=mix(.07+.07*step(.5,fract(u*46.)),.32+.46*u/al,step(u,v))+.75*exp(-pow((u-v)/.010,2.));}
+  else if(s.w<.75){float a=mix(A0,A1,al),R=r+(s.z-.5)*44.;p=vec3(cos(a)*R,sin(a)*R-48.,(s.y-.5)*14.);b=.97;}
+  else if(s.w<.87){float n=floor(s.y*41.),a=mix(A0,A1,n/40.),g=mod(n,5.)<.5?1.:0.,R=221.+s.z*(9.+11.*g);p=vec3(cos(a)*R,sin(a)*R-48.,0.);b=.32+.36*g;}
+  else if(s.w<.97){float a=mix(A0,A1,.80*suave(0.,1.9,at)+.03*sin(t*.8)),u=s.y;vec2 d=vec2(cos(a),sin(a)),n=vec2(-d.y,d.x);p=vec3(d*u*82.+n*(s.z-.5)*mix(10.,1.5,u),8.);p.y-=48.;b=.92;}
+  else{float a=s.y*2.*PI,R=12.*sqrt(s.z);p=vec3(cos(a)*R,sin(a)*R-48.,10.);b=1.;}
+  return vec4(p,b);}
+ if(k==16){/* vendas: funil, muitos contatos entram e alguns viram venda */
+  vec3 p;float b;
+  if(s.w<.20){float n=floor(s.x*5.),u=n/4.,R=mix(200.,32.,pow(u,.8)),a=s.y*2.*PI;p=vec3(cos(a)*R,mix(182.,-66.,u)+(s.z-.5)*2.4,sin(a)*R);b=.52+.22*u+.22*sin(t*1.6-n*1.1);}
+  else if(s.w<.90){float u=fract(s.x+t*(.045+.035*s.z)),h=min(1.,u/.74),R=mix(206.,30.,pow(h,.8))*(.70+.30*sqrt(fract(s.y*13.7))),a=fract(s.y*97.)*2.*PI+u*4.2+t*.28,y=mix(200.,-66.,h);
+   if(u>.74){float d=(u-.74)/.26;y=mix(-66.,-214.,d);R=mix(22.,7.,d)*fract(s.y*31.);}
+   p=vec3(cos(a)*R,y,sin(a)*R);b=step(s.y,1.-.78*u)*(.15+.60*u+.12*s.z);}
+  else{float g=floor(s.x*4.),u=fract(g*.25+t*.17),a=s.y*2.*PI,z=s.z*2.-1.;p=vec3(sqrt(1.-z*z)*cos(a),z,sqrt(1.-z*z)*sin(a))*13.;p.y+=mix(-70.,-240.,u);b=sin(u*PI);}
+  return vec4(p,b);}
  /* contato: avião de papel e o rastro da mensagem */
  float ta=t*.60;
  if(s.w<.40){float q=s.x*s.x;vec3 c=rota(ta-.10-q*4.2);float tr=step(.42,fract(q*40.));return vec4(c+(vec3(s.y,s.z,fract(s.w*91.))-.5)*2.2,tr*(.12+.78*(1.-q)));}
@@ -453,26 +481,31 @@ const desenhos=()=>{const e=[];let n=0;
   engr=(x,y,r,d)=>[polar(x,y,r*8,a=>r+4.4*Math.tanh(3.4*Math.cos(d*a)),.84),ar(x,y,r*.34,.7),ar(x,y,r*.70,.3)],
   doc=(x,y,w,h,br,k=3)=>[...rt(x,y,w,h,br),...Array.from({length:k},(_,i)=>ln(x+w*.18,y+h*(.78-i*.56/Math.max(1,k-1)),x+w*(i==k-1?.56:.82),y+h*(.78-i*.56/Math.max(1,k-1)),br*.6))],
   fig=(...t)=>{const k=n++,f=t.flatMap(x=>typeof x[0]=='number'?[x]:x),s=f.reduce((a,x)=>a+x[0],0);f.forEach(([w,g])=>e.push([w/s*640,(u,v,x)=>{const[X,Y,b,Z=0]=g(u,v,x);return[X+(v-.5)*1.3*(Z>800?1:1),Y+(x-.5)*1.3,Z,k+Math.min(.98,b)]}]));e.push([360,(u,v)=>[(Math.round(u*11)/5.5-1)*66,(Math.round(v*11)/5.5-1)*66,0,k+.11]])};
-  /* empresas */
-  fig(polar(0,0,420,a=>57+5*Math.cos(14*a),.72),ar(0,0,43,.36),po([[-22,2],[-6,-15],[24,20]],.97),po([[-22,-2],[-6,-19],[24,16]],.97));/* qualidade: selo */
-  fig(po([[-64,46],[-48,46],[-30,-20],[40,-20],[56,28],[-43,28]],.86),ln(-39,12,51,12,.4),ln(-34,-4,45,-4,.4),ln(-14,28,-10,-20,.4),ln(10,28,8,-20,.4),ln(34,28,26,-20,.4),ar(-18,-40,9,.95),ar(28,-40,9,.95));/* compras: carrinho */
-  fig(rt(-42,-64,84,128,.84),rt(-31,28,62,24,.6),ln(6,34,6,46,.97),ln(16,34,24,46,.97),ln(16,46,24,46,.97),...[0,1,2].flatMap(i=>[0,1,2,3].map(j=>rt(-31+i*23,-54+j*19,16,12,i==2&&!j?.97:.46))));/* cálculo: calculadora */
-  fig(engr(-22,14,37,12),engr(37,-31,23,8));/* automação: engrenagens */
-  fig(...[34,52,72,94].map((h,i)=>[...rt(-60+i*31,-62,22,h,.66),gr(-57+i*31,-60,16,h-5,4,Math.round(h/7),.26,60)]),po([[-56,-8],[-24,10],[4,30],[34,54]],.97),po([[16,56],[36,56],[35,37]],.97));/* créditos: barras e seta */
-  fig(rt(-64,-46,128,92,.8),gente(-30,-4,.92,.8),ln(8,22,50,22,.8),ln(8,4,50,4,.45),ln(8,-14,36,-14,.45));/* clientes: ficha */
-  fig(rt(-11,44,22,18,.95),ln(0,44,0,26,.6),ln(-48,26,48,26,.6),...[-48,0,48].flatMap(x=>[ln(x,26,x,14,.6),...rt(x-10,-2,20,16,.82),ln(x,-2,x,-20,.5),ln(x-13,-20,x+13,-20,.5),...[-13,13].flatMap(d=>[ln(x+d,-20,x+d,-34,.5),...rt(x+d-7,-48,14,14,.62)])]));/* nomenclatura: árvore */
-  fig(doc(-50,-64,74,104,.82,6),po([[-38,40],[-38,50],[36,50],[36,-54],[24,-54]],.5),po([[-26,50],[-26,60],[48,60],[48,-44],[36,-44]],.32));/* acervo: folhas varridas */
-  fig(ar(0,0,46,.84,.5,2.75),ar(0,0,46,.84,.5+PI,2.75+PI),po([[-30,21],[-43,18],[-47,32]],.97),po([[30,-21],[43,-18],[47,-32]],.97),...doc(-15,-20,30,40,.6,3));/* cotação e renovação: ciclo */
-  fig(...[-64,-18,28].flatMap(x=>[8,-58].map(y=>doc(x,y,36,50,x<0&&y>0?.95:.66,4))));/* modelos: folhas iguais */
-  fig(gente(0,12,1.1,.95),gente(-44,-8,.8,.55),gente(44,-8,.8,.55),po([[-30,-52],[30,-52]],.7),po([[20,-44],[30,-52],[20,-60]],.8),ln(-30,-52,-30,-44,.5));/* equipe */
-  /* individuais */
-  fig(...[-1,1].flatMap(d=>[po([[0,34],[14*d,43],[38*d,45],[62*d,37],[62*d,-37],[38*d,-29],[14*d,-31],[0,-41]],.84),...[0,1,2,3].map(i=>ln(12*d,26-i*16,52*d,22-i*16+(i?1:1),.42))]),ln(0,34,0,-41,.7));/* estudos: livro */
-  fig(ar(0,-8,48,.84),ar(0,-8,40,.3),rt(-8,48,16,10,.7),ln(0,40,0,48,.7),ln(34,33,42,41,.7),...Array.from({length:12},(_,i)=>{const a=i*PI/6;return ln(33*Math.cos(a),-8+33*Math.sin(a),39*Math.cos(a),-8+39*Math.sin(a),.7)}),ln(0,-8,0,24,.97,900),ln(1,-8,1,24,.97,900),ar(0,-8,4,.97));/* prazo: cronômetro */
-  fig(ln(-62,-64,-62,62,.8),ln(62,-64,62,62,.8),...[-60,-19,22].map(y=>ln(-62,y,62,y,.8)),...[[-54,-60,30,28],[-18,-60,22,20],[12,-60,42,32],[-54,-19,20,32],[-28,-19,36,24],[16,-19,16,16],[38,-19,18,30],[-54,22,40,26],[-6,22,24,34],[26,22,30,20]].map(r=>rt(...r,.5)));/* estoque: prateleiras */
-  fig(po([[-40,62],[40,62]],.84),po([[-40,57],[40,57]],.84),po([[-40,-62],[40,-62]],.84),po([[-40,-57],[40,-57]],.84),...[-1,1].map(d=>po([[32*d,57],[32*d,34],[5*d,0],[32*d,-34],[32*d,-57]],.8)),[110,(u,v)=>{const y=L(6,32,Math.sqrt(v)),w=y/34*26;return[(u*2-1)*w,y,.4]}],[130,(u,v)=>{const q=Math.sqrt(u);return[(v*2-1)*28*q,-55+(1-q)*22,.5]}],[70,u=>[(u-.5)*5,-20,.9,900]]);/* tempo: ampulheta */
-  fig(ln(0,54,0,-54,.8),ln(-3,54,-3,-54,.5),po([[-28,-58],[28,-58]],.84),po([[-18,-54],[18,-54]],.7),ln(-50,38,50,38,.84),ar(0,44,7,.95),...[-50,50].flatMap(x=>[ln(x,38,x-19,-8,.6),ln(x,38,x+19,-8,.6),ln(x-19,-8,x+19,-8,.8),ar(x,-8,19,.8,PI,2*PI)]));/* advocacia: balança */
-  const nuv=[[-36,-8,23],[-8,12,31],[32,-4,27]];fig(polar(0,0,420,a=>Math.max(...nuv.map(([x,y,r])=>{const d=x*Math.cos(a)+y*Math.sin(a),q=d*d-x*x-y*y+r*r;return q<0?0:d+Math.sqrt(q)})),.8).map((v,i)=>i?u=>{const p=v(u);p[1]=Math.max(p[1],-30);return p}:v),ln(0,-24,0,18,.97,900),ln(1.5,-24,1.5,18,.97,900),po([[-12,6],[.7,19],[13,6]],.97,900));/* nuvem */
-  fig(po([[-66,0],[-34,0],[-24,15],[-12,-38],[4,54],[16,-16],[24,0],[66,0]],.9));/* saúde: pulso */
+  const F={
+  selo:()=>fig(polar(0,0,420,a=>57+5*Math.cos(14*a),.72),ar(0,0,43,.36),po([[-22,2],[-6,-15],[24,20]],.97),po([[-22,-2],[-6,-19],[24,16]],.97)),
+  carrinho:()=>fig(po([[-64,46],[-48,46],[-30,-20],[40,-20],[56,28],[-43,28]],.86),ln(-39,12,51,12,.4),ln(-34,-4,45,-4,.4),ln(-14,28,-10,-20,.4),ln(10,28,8,-20,.4),ln(34,28,26,-20,.4),ar(-18,-40,9,.95),ar(28,-40,9,.95)),
+  calculadora:()=>fig(rt(-42,-64,84,128,.84),rt(-31,28,62,24,.6),ln(6,34,6,46,.97),ln(16,34,24,46,.97),ln(16,46,24,46,.97),...[0,1,2].flatMap(i=>[0,1,2,3].map(j=>rt(-31+i*23,-54+j*19,16,12,i==2&&!j?.97:.46)))),
+  engrenagens:()=>fig(engr(-22,14,37,12),engr(37,-31,23,8)),
+  barras:()=>fig(...[34,52,72,94].map((h,i)=>[...rt(-60+i*31,-62,22,h,.66),gr(-57+i*31,-60,16,h-5,4,Math.round(h/7),.26,60)]),po([[-56,-8],[-24,10],[4,30],[34,54]],.97),po([[16,56],[36,56],[35,37]],.97)),
+  ficha:()=>fig(rt(-64,-46,128,92,.8),gente(-30,-4,.92,.8),ln(8,22,50,22,.8),ln(8,4,50,4,.45),ln(8,-14,36,-14,.45)),
+  arvore:()=>fig(rt(-11,44,22,18,.95),ln(0,44,0,26,.6),ln(-48,26,48,26,.6),...[-48,0,48].flatMap(x=>[ln(x,26,x,14,.6),...rt(x-10,-2,20,16,.82),ln(x,-2,x,-20,.5),ln(x-13,-20,x+13,-20,.5),...[-13,13].flatMap(d=>[ln(x+d,-20,x+d,-34,.5),...rt(x+d-7,-48,14,14,.62)])])),
+  acervo:()=>fig(doc(-50,-64,74,104,.82,6),po([[-38,40],[-38,50],[36,50],[36,-54],[24,-54]],.5),po([[-26,50],[-26,60],[48,60],[48,-44],[36,-44]],.32)),
+  ciclo:()=>fig(ar(0,0,46,.84,.5,2.75),ar(0,0,46,.84,.5+PI,2.75+PI),po([[-30,21],[-43,18],[-47,32]],.97),po([[30,-21],[43,-18],[47,-32]],.97),...doc(-15,-20,30,40,.6,3)),
+  modelos:()=>fig(...[-64,-18,28].flatMap(x=>[8,-58].map(y=>doc(x,y,36,50,x<0&&y>0?.95:.66,4)))),
+  equipe:()=>fig(gente(0,12,1.1,.95),gente(-44,-8,.8,.55),gente(44,-8,.8,.55),po([[-30,-52],[30,-52]],.7),po([[20,-44],[30,-52],[20,-60]],.8),ln(-30,-52,-30,-44,.5)),
+  livro:()=>fig(...[-1,1].flatMap(d=>[po([[0,34],[14*d,43],[38*d,45],[62*d,37],[62*d,-37],[38*d,-29],[14*d,-31],[0,-41]],.84),...[0,1,2,3].map(i=>ln(12*d,26-i*16,52*d,22-i*16+(i?1:1),.42))]),ln(0,34,0,-41,.7)),
+  cronometro:()=>fig(ar(0,-8,48,.84),ar(0,-8,40,.3),rt(-8,48,16,10,.7),ln(0,40,0,48,.7),ln(34,33,42,41,.7),...Array.from({length:12},(_,i)=>{const a=i*PI/6;return ln(33*Math.cos(a),-8+33*Math.sin(a),39*Math.cos(a),-8+39*Math.sin(a),.7)}),ln(0,-8,0,24,.97,900),ln(1,-8,1,24,.97,900),ar(0,-8,4,.97)),
+  prateleiras:()=>fig(ln(-62,-64,-62,62,.8),ln(62,-64,62,62,.8),...[-60,-19,22].map(y=>ln(-62,y,62,y,.8)),...[[-54,-60,30,28],[-18,-60,22,20],[12,-60,42,32],[-54,-19,20,32],[-28,-19,36,24],[16,-19,16,16],[38,-19,18,30],[-54,22,40,26],[-6,22,24,34],[26,22,30,20]].map(r=>rt(...r,.5))),
+  ampulheta:()=>fig(po([[-40,62],[40,62]],.84),po([[-40,57],[40,57]],.84),po([[-40,-62],[40,-62]],.84),po([[-40,-57],[40,-57]],.84),...[-1,1].map(d=>po([[32*d,57],[32*d,34],[5*d,0],[32*d,-34],[32*d,-57]],.8)),[110,(u,v)=>{const y=L(6,32,Math.sqrt(v)),w=y/34*26;return[(u*2-1)*w,y,.4]}],[130,(u,v)=>{const q=Math.sqrt(u);return[(v*2-1)*28*q,-55+(1-q)*22,.5]}],[70,u=>[(u-.5)*5,-20,.9,900]]),
+  balanca:()=>fig(ln(0,54,0,-54,.8),ln(-3,54,-3,-54,.5),po([[-28,-58],[28,-58]],.84),po([[-18,-54],[18,-54]],.7),ln(-50,38,50,38,.84),ar(0,44,7,.95),...[-50,50].flatMap(x=>[ln(x,38,x-19,-8,.6),ln(x,38,x+19,-8,.6),ln(x-19,-8,x+19,-8,.8),ar(x,-8,19,.8,PI,2*PI)])),
+  nuvem:()=>{const nuv=[[-36,-8,23],[-8,12,31],[32,-4,27]];fig(polar(0,0,420,a=>Math.max(...nuv.map(([x,y,r])=>{const d=x*Math.cos(a)+y*Math.sin(a),q=d*d-x*x-y*y+r*r;return q<0?0:d+Math.sqrt(q)})),.8).map((v,i)=>i?u=>{const p=v(u);p[1]=Math.max(p[1],-30);return p}:v),ln(0,-24,0,18,.97,900),ln(1.5,-24,1.5,18,.97,900),po([[-12,6],[.7,19],[13,6]],.97,900))},
+  pulso:()=>fig(po([[-66,0],[-34,0],[-24,15],[-12,-38],[4,54],[16,-16],[24,0],[66,0]],.9)),
+  predio:()=>fig(rt(-46,-64,92,126,.84),...[0,1,2].flatMap(i=>[0,1,2,3].flatMap(j=>{const x=-38+i*27,y=-56+j*29.5,ok=!(i==2&&j==1);return[...rt(x,y,21,21,.46),...(ok?po([[x+4,y+11],[x+9,y+5],[x+18,y+17]],.95):po([[x+6,y+10.5],[x+15,y+10.5]],.6))]}))),
+  carteira:()=>fig(ln(-60,-54,-60,58,.6),ln(-60,-54,62,-54,.6),...[-30,-2,26].map(y=>ln(-60,y,62,y,.22)),po([[-52,-34],[-30,-10],[-9,-26],[12,10],[34,2],[56,42]],.97),...[[-52,-34],[-30,-10],[12,10],[34,2],[56,42]].map(q=>ar(...q,4,.97)),ar(-9,-26,9,.8),po([[-20,6],[2,6],[-9,27],[-20,6]],.9),ln(-9,12,-9,19,.97)),
+  canvas:()=>fig(rt(-66,-46,132,94,.84),...[-39.6,-13.2,13.2,39.6].map(x=>ln(x,-12,x,48,.6)),ln(-66,-12,66,-12,.6),ln(-39.6,18,-13.2,18,.6),ln(13.2,18,39.6,18,.6),ln(0,-46,0,-12,.6),...[[-61,38,-46],[-61,30,-50],[-34,38,-19],[-34,8,-21],[-8,38,8],[-8,28,4],[-8,18,7],[18,38,34],[18,8,32],[45,38,60],[45,30,56],[-58,-24,-14],[-58,-34,-26],[8,-24,50],[8,-34,38]].map(([a,y,b])=>ln(a,y,b,y,.36))),
+  kpi:()=>fig(ar(0,-28,60,.86,0,PI),ar(0,-28,46,.34,0,PI),ln(-60,-28,60,-28,.5),...Array.from({length:11},(_,i)=>{const a=i*PI/10,r=i%5?53:49;return ln(r*Math.cos(a),-28+r*Math.sin(a),59*Math.cos(a),-28+59*Math.sin(a),.75)}),ln(0,-28,0,20,.97,900),ln(1.2,-28,1.2,20,.97,900),ar(0,-28,5,.97),ln(-34,-44,34,-44,.5),ln(-20,-54,20,-54,.36)),
+  bussola:()=>fig(ar(0,0,60,.86),ar(0,0,50,.32),...Array.from({length:16},(_,i)=>{const a=i*PI/8,r=i%4?54:47;return ln(r*Math.cos(a),r*Math.sin(a),59*Math.cos(a),59*Math.sin(a),i%4?.5:.9)}),po([[0,40],[9,0],[0,-40],[-9,0],[0,40]],.97,900),ln(-9,0,9,0,.9,900),ln(0,40,0,0,.97,900),ar(0,0,3,.97)),
+  };T('.fila li').forEach(e=>F[e.dataset.f]());
   return forma(e)};
 const carrega=src=>new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=src});
 const retrato=im=>{const o=new Float32Array(N*4);if(!im)return o;const w=im.width/2,h=im.height,c=document.createElement('canvas');c.width=im.width;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0);const d=x.getImageData(0,0,w*2,h).data,le=(px,py,k)=>{px=Math.max(0,Math.min(w-1.001,px));py=Math.max(0,Math.min(h-1.001,py));const a=px|0,b=py|0,u=px-a,v=py-b,g=(X,Y)=>d[(Y*w*2+X+k*w)*4];return((g(a,b)*(1-u)+g(a+1,b)*u)*(1-v)+(g(a,b+1)*(1-u)+g(a+1,b+1)*u)*v)/255};
@@ -482,16 +515,16 @@ const retrato=im=>{const o=new Float32Array(N*4);if(!im)return o;const w=im.widt
  for(let n=N-1;n>0;n--){const m=R()*(n+1)|0;for(let q=0;q<4;q++){const v=o[n*4+q];o[n*4+q]=o[m*4+q];o[m*4+q]=v}}return o};
 /* ---------- webgl ---------- */
 const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s.trim());gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o};
-let pg;try{pg=gl.createProgram();gl.attachShader(pg,sh(gl.VERTEX_SHADER,$('#vs').textContent));gl.attachShader(pg,sh(gl.FRAGMENT_SHADER,$('#fs').textContent));gl.linkProgram(pg);if(!gl.getProgramParameter(pg,gl.LINK_STATUS))throw gl.getProgramInfoLog(pg)}catch(e){console.error(String(e));raiz.classList.add('sem3d');return}
-gl.useProgram(pg);const U={};'uT uA uB uF uTempo uAtA uAtB uDpr uGr uPasse uPlano uBri uRes uCA uCB uRA uRB uPtr uK'.split(' ').forEach(n=>U[n]=gl.getUniformLocation(pg,n));
+let pg;try{pg=gl.createProgram();gl.attachShader(pg,sh(gl.VERTEX_SHADER,$('#vs').textContent.replace(/NCARDS/g,T('.fila li').length)));gl.attachShader(pg,sh(gl.FRAGMENT_SHADER,$('#fs').textContent));gl.linkProgram(pg);if(!gl.getProgramParameter(pg,gl.LINK_STATUS))throw gl.getProgramInfoLog(pg)}catch(e){console.error(String(e));raiz.classList.add('sem3d');return}
+gl.useProgram(pg);const U={};'uT uA uB uF uTempo uAtA uAtB uDpr uGr uPasse uPlano uBri uRes uCA uCB uRA uRB uPtr uK uM'.split(' ').forEach(n=>U[n]=gl.getUniformLocation(pg,n));
 const sd=new Float32Array(N*4);for(let i=0;i<N*4;i++)sd[i]=R();gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,sd,gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,4,gl.FLOAT,false,0,0);
 gl.bindTexture(gl.TEXTURE_2D_ARRAY,gl.createTexture());gl.texStorage3D(gl.TEXTURE_2D_ARRAY,1,gl.RGBA32F,LG,AL,10);['MIN','MAG'].forEach(f=>gl.texParameteri(gl.TEXTURE_2D_ARRAY,gl['TEXTURE_'+f+'_FILTER'],gl.NEAREST));
 const poe=(l,d)=>gl.texSubImage3D(gl.TEXTURE_2D_ARRAY,0,0,0,l,LG,AL,1,gl.RGBA,gl.FLOAT,d);
 const formas=[[9,desenhos],[1,cubo],[2,guarda],[3,gente],[4,baloes],[5,torre],[6,predio],[7,degraus],[8,capelo]],fatia=()=>{const q=formas.shift();if(q){poe(q[0],q[1]());pede();setTimeout(fatia,16)}};
 /* cenas: giro y, giro x, balanço, escala, dy */
-const C=[[.5,.42,0,1.0,0,.92,.7],[0,0,0,1,0,.70,0],[0,0,0,1,0,1,.5],[.35,.50,.10,.94,-10,1.05,1],[-.18,.10,.06,.80,0,.82,.6],[.06,.08,.24,.84,0,1,1],[.0,.36,.12,1.12,18,1,.8],[-.16,.06,.14,.90,0,.85,.45],[.62,.42,.5,1.15,0,.95,.8],[.3,-.16,.35,.96,0,.85,.55],[.62,-.07,.12,.94,0,.95,1],[.50,-.13,.10,.80,-6,.95,.9],[.40,.30,.12,.84,-4,.80,.4],[.12,-.42,.30,.88,6,.78,.4],[.25,.22,.12,1.0,0,.85,.6]];
+const C=[[.5,.42,0,1.0,0,.92,.7],[0,0,0,1,0,.70,0],[0,0,0,1,0,1,.5],[.35,.50,.10,.94,-10,1.05,1],[0,.05,.22,.92,-35,.80,.5],[-.18,.10,.06,.80,0,.82,.6],[.06,.08,.24,.84,0,1,1],[.0,.36,.12,1.12,18,1,.8],[-.16,.06,.14,.90,0,.85,.45],[.3,.26,.40,.90,18,.85,.5],[.62,.42,.5,1.15,0,.95,.8],[.3,-.16,.35,.96,0,.85,.55],[.62,-.07,.12,.94,0,.95,1],[.50,-.13,.10,.80,-6,.95,.9],[.40,.30,.12,.84,-4,.80,.4],[.12,-.42,.30,.88,6,.78,.4],[.25,.22,.12,1.0,0,.85,.6]];
 /* esteira dos projetos: cada linha anda para um lado; arrastar, setas do teclado e pausa */
-const PJ=2,cid=i=>i<PJ?i:i==PJ?14:i-1,est=$('.esteira'),uK=new Float32Array(T('.fila li').length*4),filas=T('.fila').map((ul,r)=>({ul,li:[...ul.children],s:r?-1:1,o:null,v:0,q:false,g:false}));let parada=false,tu=0;
+const PJ=2,cid=i=>[0,1,14,2,15,3,4,5,6,16,7,8,9,10,11,12,13][i],est=$('.esteira'),uK=new Float32Array(T('.fila li').length*4),filas=T('.fila').map((ul,r)=>({ul,li:[...ul.children],s:r?-1:1,o:null,v:0,q:false,g:false}));let parada=false,tu=0;gl.uniform1iv(U.uM,T('.fila li').map(e=>({engrenagens:1,acervo:2,ciclo:3,pulso:4,cronometro:5,ampulheta:6,nuvem:7,kpi:8,bussola:9})[e.dataset.f]||0));
 est.classList.add('anda');$('.pausa').hidden=calmo;$('.pausa').onclick=e=>{parada=!parada;e.target.textContent=parada?'Continuar':'Pausar'};
 filas.forEach(f=>{const u=f.ul,on=(n,fn)=>u.addEventListener(n,fn);u.tabIndex=0;
  on('pointerenter',e=>{if(e.pointerType=='mouse')f.q=true});on('pointerleave',()=>f.q=false);on('focus',()=>f.q=u.matches(':focus-visible'));on('blur',()=>f.q=false);
@@ -502,12 +535,12 @@ filas.forEach(f=>{const u=f.ul,on=(n,fn)=>u.addEventListener(n,fn);u.tabIndex=0;
  on('keydown',e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();f.v+=k*f.p*3;pede()}})});
 function anda(ts){const dt=Math.min(.05,Math.max(0,(ts-tu)/1000));tu=ts;const ys=filas.map(f=>f.ul.getBoundingClientRect().top);let k=0;
  filas.forEach((f,r)=>{if(!f.g){f.v+=((calmo||parada||f.q?0:f.s*(m?30:46))-f.v)*Math.min(1,dt*3);f.o+=f.v*dt}
-  f.li.forEach((e,i)=>{let x=((i*f.p-f.o)%f.l+f.l)%f.l;if(x>f.l-f.p)x-=f.l;e.style.transform=`translate3d(${x.toFixed(2)}px,0,0)`;const cx=x+f.cx;uK.set([cx,ys[r]+f.cy,f.z,calmo?1:Math.min(1,Math.max(0,(f.s>0?W-cx:cx)/(W*.4)))],k++*4)})});
+  f.li.forEach((e,i)=>{let x=((i*f.p-f.o)%f.l+f.l)%f.l;if(x>f.l-f.p)x-=f.l;e.style.transform=`translate3d(${x.toFixed(2)}px,0,0)`;const[dx,dy,dz]=f.d[i],cx=x+dx;uK.set([cx,ys[r]+dy,dz,calmo?1:Math.min(1,Math.max(0,(f.s>0?W-cx:cx)/(W*.4)))],k++*4)})});
  gl.uniform4fv(U.uK,uK)}
 let W=0,H=0,d=1,m=false,td=0,t0=0,at=[],ult=-1,px=0,py=0,pf=0,ax=0,ay=0,vis=true,prontos=false;
 const ASP=[505/460];
-function mede(){d=Math.min(innerWidth<1001?1.75:2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;gl.viewport(0,0,cv.width,cv.height);m=W<1001&&!(W>H&&W>=560);filas.forEach(f=>{const e=f.li[0],i=e.firstChild;f.p=e.offsetWidth+14;f.l=f.p*f.li.length;f.o??=-parseFloat(getComputedStyle($('.cab')).paddingLeft);f.cx=e.clientLeft+i.offsetLeft+i.offsetWidth/2;f.cy=e.offsetTop+e.clientTop+i.offsetTop+i.offsetHeight/2;f.z=Math.min(i.offsetWidth,i.offsetHeight)/142})}
-function centro(k){const dir=k>=8&&k<=12,c=C[k],ih=innerHeight;if(k==PJ)return[W/2,ih/2,1,1];if(m){if(k==0){const top=passos[0].querySelector('h1').getBoundingClientRect().height,livre=ih*.95-top-230;return[W/2,56+livre*.46,Math.min(W*.98/480,livre/450),c[5]]}
+function mede(){d=Math.min(innerWidth<1001?1.75:2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;gl.viewport(0,0,cv.width,cv.height);m=W<1001&&!(W>H&&W>=560);filas.forEach(f=>{f.p=f.li[0].offsetWidth+14;f.l=f.p*f.li.length;f.o??=-parseFloat(getComputedStyle($('.cab')).paddingLeft);f.d=f.li.map(e=>{const i=e.firstChild;return[e.clientLeft+i.offsetLeft+i.offsetWidth/2,e.offsetTop+e.clientTop+i.offsetTop+i.offsetHeight/2,Math.min(i.offsetWidth,i.offsetHeight)/142]})})}
+function centro(k){const dir=k>=10&&k<=14,c=C[k],ih=innerHeight;if(k==PJ)return[W/2,ih/2,1,1];if(m){if(k==0){const top=passos[0].querySelector('h1').getBoundingClientRect().height,livre=ih*.95-top-230;return[W/2,56+livre*.46,Math.min(W*.98/480,livre/450),c[5]]}
   if(k==1){const s=Math.min(W*.92/420,ih*.44/(420*ASP[0]));return[W/2,ih*.285,s,c[5]*.86]}return[W/2,ih*.285-c[4]*.6,Math.min(W*.95/480,ih*.43/430)*c[3],c[5]]}
  const s=Math.min(W*.5/440,ih*.88/470);if(k==1){const z=Math.min(W*.52/420,ih*.98/(420*ASP[0]));return[W*.715,ih*.52,z,c[5]]}
  return[W*(dir?.275:.725),ih*.52-c[4]*s,s*c[3],c[5]]}
