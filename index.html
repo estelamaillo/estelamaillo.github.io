@@ -263,7 +263,6 @@ html:not(.sem3d) .anda .fila i{display:block;flex:none;height:min(100%,10.5vw);a
     <li data-f="balanca"><i></i><div><p class="ramo">Escritório de advocacia</p><p class="feito">Elaboração de projeto completo de organização, padronização e automação</p></div></li>
     <li data-f="kpi"><i></i><div><p class="ramo">Escritório de advocacia</p><p class="feito">Definição de indicadores de desempenho (KPIs) e rotina de análise</p></div></li>
     <li data-f="nuvem"><i></i><div><p class="ramo">Atendimento individual</p><p class="feito">Orientação para adoção de sistemas digitais e arquivos em nuvem</p></div></li>
-    <li data-f="pulso"><i></i><div><p class="ramo">Profissional de saúde</p><p class="feito">Programa de organização da rotina de trabalho</p></div></li>
   </ul></div>
 </div></div></section>
 
@@ -386,7 +385,6 @@ vec4 cena(int k,float t,float at){
    if(M==1){vec2 o=length(p.xy-vec2(-22.,14.))<44.?vec2(-22.,14.):vec2(37.,-31.);p.xy=o+gira(p.xy-o,t*(o.x<0.?.4:-.6));}
    if(M==2)b+=.45*exp(-pow((p.y-70.+mod(t*38.,180.))/7.,2.));
    if(M==3)p.xy=gira(p.xy,-t*.35);
-   if(M==4)b+=.55*exp(-pow((p.x+84.-mod(t*64.,210.))/10.,2.));
    if(p.z>800.){p.z=0.;if(M==5)p.xy=vec2(0.,-8.)+gira(p.xy-vec2(0.,-8.),-t*1.1);if(M==6){p.y=-fract(s.x+t*.5)*44.;p.x*=.35;}if(M==7)p.y+=5.*sin(t*1.7);
     if(M==8)p.xy=vec2(0.,-28.)+gira(p.xy-vec2(0.,-28.),-.35-.75*sin(t*.6));if(M==9)p.xy=gira(p.xy,-.5+.45*sin(t*.55)+.12*sin(t*1.9));}}
   float o=suave(0.,1.,K.w*1.7-s.y*.7),a=.30*sin(t*.5+float(c)*1.9);
@@ -499,7 +497,6 @@ const desenhos=()=>{const e=[];let n=0;
   ampulheta:()=>fig(po([[-40,62],[40,62]],.84),po([[-40,57],[40,57]],.84),po([[-40,-62],[40,-62]],.84),po([[-40,-57],[40,-57]],.84),...[-1,1].map(d=>po([[32*d,57],[32*d,34],[5*d,0],[32*d,-34],[32*d,-57]],.8)),[110,(u,v)=>{const y=L(6,32,Math.sqrt(v)),w=y/34*26;return[(u*2-1)*w,y,.4]}],[130,(u,v)=>{const q=Math.sqrt(u);return[(v*2-1)*28*q,-55+(1-q)*22,.5]}],[70,u=>[(u-.5)*5,-20,.9,900]]),
   balanca:()=>fig(ln(0,54,0,-54,.8),ln(-3,54,-3,-54,.5),po([[-28,-58],[28,-58]],.84),po([[-18,-54],[18,-54]],.7),ln(-50,38,50,38,.84),ar(0,44,7,.95),...[-50,50].flatMap(x=>[ln(x,38,x-19,-8,.6),ln(x,38,x+19,-8,.6),ln(x-19,-8,x+19,-8,.8),ar(x,-8,19,.8,PI,2*PI)])),
   nuvem:()=>{const nuv=[[-36,-8,23],[-8,12,31],[32,-4,27]];fig(polar(0,0,420,a=>Math.max(...nuv.map(([x,y,r])=>{const d=x*Math.cos(a)+y*Math.sin(a),q=d*d-x*x-y*y+r*r;return q<0?0:d+Math.sqrt(q)})),.8).map((v,i)=>i?u=>{const p=v(u);p[1]=Math.max(p[1],-30);return p}:v),ln(0,-24,0,18,.97,900),ln(1.5,-24,1.5,18,.97,900),po([[-12,6],[.7,19],[13,6]],.97,900))},
-  pulso:()=>fig(po([[-66,0],[-34,0],[-24,15],[-12,-38],[4,54],[16,-16],[24,0],[66,0]],.9)),
   predio:()=>fig(rt(-46,-64,92,126,.84),...[0,1,2].flatMap(i=>[0,1,2,3].flatMap(j=>{const x=-38+i*27,y=-56+j*29.5,ok=!(i==2&&j==1);return[...rt(x,y,21,21,.46),...(ok?po([[x+4,y+11],[x+9,y+5],[x+18,y+17]],.95):po([[x+6,y+10.5],[x+15,y+10.5]],.6))]}))),
   carteira:()=>fig(ln(-60,-54,-60,58,.6),ln(-60,-54,62,-54,.6),...[-30,-2,26].map(y=>ln(-60,y,62,y,.22)),po([[-52,-34],[-30,-10],[-9,-26],[12,10],[34,2],[56,42]],.97),...[[-52,-34],[-30,-10],[12,10],[34,2],[56,42]].map(q=>ar(...q,4,.97)),ar(-9,-26,9,.8),po([[-20,6],[2,6],[-9,27],[-20,6]],.9),ln(-9,12,-9,19,.97)),
   canvas:()=>fig(rt(-66,-46,132,94,.84),...[-39.6,-13.2,13.2,39.6].map(x=>ln(x,-12,x,48,.6)),ln(-66,-12,66,-12,.6),ln(-39.6,18,-13.2,18,.6),ln(13.2,18,39.6,18,.6),ln(0,-46,0,-12,.6),...[[-61,38,-46],[-61,30,-50],[-34,38,-19],[-34,8,-21],[-8,38,8],[-8,28,4],[-8,18,7],[18,38,34],[18,8,32],[45,38,60],[45,30,56],[-58,-24,-14],[-58,-34,-26],[8,-24,50],[8,-34,38]].map(([a,y,b])=>ln(a,y,b,y,.36))),
@@ -524,7 +521,7 @@ const formas=[[9,desenhos],[1,cubo],[2,guarda],[3,gente],[4,baloes],[5,torre],[6
 /* cenas: giro y, giro x, balanço, escala, dy */
 const C=[[.5,.42,0,1.0,0,.92,.7],[0,0,0,1,0,.70,0],[0,0,0,1,0,1,.5],[.35,.50,.10,.94,-10,1.05,1],[0,.05,.22,.92,-35,.80,.5],[-.18,.10,.06,.80,0,.82,.6],[.06,.08,.24,.84,0,1,1],[.0,.36,.12,1.12,18,1,.8],[-.16,.06,.14,.90,0,.85,.45],[.3,.26,.40,.90,18,.85,.5],[.62,.42,.5,1.15,0,.95,.8],[.3,-.16,.35,.96,0,.85,.55],[.62,-.07,.12,.94,0,.95,1],[.50,-.13,.10,.80,-6,.95,.9],[.40,.30,.12,.84,-4,.80,.4],[.12,-.42,.30,.88,6,.78,.4],[.25,.22,.12,1.0,0,.85,.6]];
 /* esteira dos projetos: cada linha anda para um lado; arrastar, setas do teclado e pausa */
-const PJ=2,cid=i=>[0,1,14,2,15,3,4,5,6,16,7,8,9,10,11,12,13][i],est=$('.esteira'),uK=new Float32Array(T('.fila li').length*4),filas=T('.fila').map((ul,r)=>({ul,li:[...ul.children],s:r?-1:1,o:null,v:0,q:false,g:false}));let parada=false,tu=0;gl.uniform1iv(U.uM,T('.fila li').map(e=>({engrenagens:1,acervo:2,ciclo:3,pulso:4,cronometro:5,ampulheta:6,nuvem:7,kpi:8,bussola:9})[e.dataset.f]||0));
+const PJ=2,cid=i=>[0,1,14,2,15,3,4,5,6,16,7,8,9,10,11,12,13][i],est=$('.esteira'),uK=new Float32Array(T('.fila li').length*4),filas=T('.fila').map((ul,r)=>({ul,li:[...ul.children],s:r?-1:1,o:null,v:0,q:false,g:false}));let parada=false,tu=0;gl.uniform1iv(U.uM,T('.fila li').map(e=>({engrenagens:1,acervo:2,ciclo:3,cronometro:5,ampulheta:6,nuvem:7,kpi:8,bussola:9})[e.dataset.f]||0));
 est.classList.add('anda');$('.pausa').hidden=calmo;$('.pausa').onclick=e=>{parada=!parada;e.target.textContent=parada?'Continuar':'Pausar'};
 filas.forEach(f=>{const u=f.ul,on=(n,fn)=>u.addEventListener(n,fn);u.tabIndex=0;
  on('pointerenter',e=>{if(e.pointerType=='mouse')f.q=true});on('pointerleave',()=>f.q=false);on('focus',()=>f.q=u.matches(':focus-visible'));on('blur',()=>f.q=false);
