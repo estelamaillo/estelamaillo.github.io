@@ -77,6 +77,27 @@ h3,.passo h2.tit{font-size:clamp(2.5rem,4.6vw,4.9rem);font-weight:310}
 .desce::after{content:"";position:absolute;left:0;top:-60%;width:100%;height:60%;background:var(--acento);animation:desce 2.2s cubic-bezier(.6,0,.2,1) infinite}
 @keyframes desce{to{top:110%}}
 .rolou .desce{opacity:0}
+#perfil .passo{min-height:150svh}
+#projetos .passo{min-height:200svh;padding-inline:0}
+#projetos .passo>div{width:auto;gap:clamp(12px,2.8svh,32px);padding-block:clamp(56px,9svh,92px) clamp(10px,2.4svh,28px)}
+.cab{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding-inline:var(--lat)}
+.passo.esteira .tit{font-size:clamp(2rem,min(4.6vw,7.2svh),4.9rem)}
+.pausa{font:inherit;font-size:1.0625rem;color:var(--suave);background:none;border:0;padding:12px 0;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.32em}
+.pausa:hover{color:var(--tinta)}
+.gp{display:grid;gap:clamp(6px,1.2svh,12px)}
+.gp .grupo{font-family:inherit;letter-spacing:0;line-height:1.3;padding-inline:var(--lat)}
+.fila{--lc:clamp(300px,34vw,max(680px,17vw));--ac:clamp(140px,25svh,290px);display:flex;flex-wrap:wrap;gap:14px;padding-inline:var(--lat)}
+.fila li{width:var(--lc);display:flex;align-items:center;gap:clamp(14px,1.5vw,30px);padding:clamp(10px,1.9svh,22px) clamp(14px,1.5vw,28px);border:1px solid var(--linha);transition:border-color .3s}
+.fila i{display:none}
+.ramo{color:var(--acento);font-size:clamp(1rem,min(1.15vw,2svh),1.25rem);line-height:1.3;margin-bottom:.3em}
+.feito{font-family:"Source Serif 4",Georgia,serif;font-weight:380;font-size:clamp(1.0625rem,min(1.5vw,2.75svh),1.95rem);line-height:1.3;text-wrap:pretty}
+html:not(.sem3d) .anda .fila{display:block;position:relative;overflow:hidden;height:var(--ac);padding:0;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+html:not(.sem3d) .anda .fila li{position:absolute;inset:1px auto 1px 0;will-change:transform}
+html:not(.sem3d) .anda .fila i{display:block;flex:none;height:100%;aspect-ratio:1}
+.fila:focus-visible{outline-offset:-2px}
+.fila:active{cursor:grabbing}
+@media (hover:hover){.fila li:hover{border-color:var(--acento)}}
+.sem3d .pausa{display:none}
 .so{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 @media (max-width:1000px){
@@ -88,6 +109,12 @@ h3,.passo h2.tit{font-size:clamp(2.5rem,4.6vw,4.9rem);font-weight:310}
   .passo{min-height:150svh}
   .desce{display:none}
   .passo>div,.passo.dir>div{width:auto;margin:0;justify-content:flex-start;padding-top:53svh;gap:.75rem}
+  #projetos .passo>div{justify-content:center;padding-block:52px 12px;gap:clamp(12px,2.6svh,30px)}
+  .fila{--lc:84vw;--ac:clamp(128px,23svh,200px)}
+  .fila li{gap:14px;padding:12px 14px}
+  .ramo{font-size:min(1rem,2.4svh)}
+  .feito{font-size:min(1.125rem,2.75svh)}
+  .passo.esteira .tit{font-size:min(7.6vw,5svh)}
   .passo:first-child>div{padding-top:0;justify-content:flex-end;padding-bottom:max(34px,5svh);gap:.6rem}
   h1{font-size:min(14.4vw,7.6svh)}
   .cargo{font-size:1.4rem}
@@ -103,30 +130,53 @@ h3,.passo h2.tit{font-size:clamp(2.5rem,4.6vw,4.9rem);font-weight:310}
   .cont a{gap:.6em}
   .cont span{min-width:4.7rem;font-size:1rem}
 }
+@media (max-width:1000px) and (min-height:620px){
+  .fila{--lc:min(72vw,380px);--ac:clamp(204px,33svh,330px)}
+  .fila li{flex-direction:column;align-items:flex-start;gap:10px;padding:14px 16px}
+  html:not(.sem3d) .anda .fila i{height:auto;flex:1 1 0;min-height:0}
+  .fila div{flex:none}
+  .feito{font-size:min(1.25rem,2.75svh)}
+}
+@media (max-width:1000px) and (max-height:619px){
+  .fila{--ac:clamp(140px,30svh,182px)}
+  .fila li{gap:10px;padding:8px 12px}
+  html:not(.sem3d) .anda .fila i{height:min(100%,96px)}
+  #projetos .passo>div{gap:10px;padding-block:46px 8px}
+}
 .sem3d #tela,.sem3d #foto{display:none}
 .sem3d .topo{background:var(--fundo)}
 .sem3d .passo{min-height:0;padding-block:64px}
+.sem3d .fila li{transform:none!important}
 .sem3d .passo>div{position:static;min-height:0;opacity:1;transform:none;pointer-events:auto;padding:0!important}
 @media (max-width:380px){.topo{font-size:.875rem;gap:9px;padding-inline:12px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{
-  @page{size:A4;margin:13mm 16mm 12mm}
+  @page{size:A4;margin:12mm 16mm 10mm}
   :root{color-scheme:light}
-  html,body{background:none;color:#23271d;font-size:9.9pt;line-height:1.36}
+  html,body{background:none;color:#23271d;font-size:9.7pt;line-height:1.32}
   #tela,.topo,.barra,.pular,.acoes,.so,.desce,#contato{display:none!important}
-  #foto{display:block!important;position:absolute!important;left:auto!important;right:0;top:0;width:31mm!important;height:34mm!important;transform:none!important;opacity:1!important;background:#1f251a;object-fit:cover;object-position:50% 12%}
+  #foto{display:block!important;position:absolute!important;left:auto!important;right:0;top:0;width:25.5mm!important;height:28mm!important;transform:none!important;opacity:1!important;background:#1f251a;object-fit:cover;object-position:50% 12%}
   .passo{min-height:0!important;padding:0!important;break-inside:avoid}
   .passo>div{position:static!important;min-height:0!important;width:auto!important;margin:0!important;padding:0!important;opacity:1!important;transform:none!important;display:block!important}
-  #inicio{min-height:34mm!important}
-  h1{font-size:27pt;font-weight:350;margin:0;line-height:1.02}
+  #inicio{min-height:28mm!important}
+  h1{font-size:26pt;font-weight:350;margin:0;line-height:1.02}h1 br{display:none}
   .cargo{font-size:12.5pt;color:#6a4d14;margin:1.5mm 0 1mm}
   .sopdf{display:block!important;font-size:9.6pt;color:#3c4231}
   .grupo{display:none}
-  .g1 .grupo,#perfil h2.tit,#formacao h2.tit{display:block;font:400 13pt/1.2 "Source Serif 4",serif;letter-spacing:0;color:#6a4d14;margin:4.2mm 0 1.6mm;padding-bottom:1mm;border-bottom:.5pt solid #b9ab88}
-  h3{font:600 10.4pt/1.3 "Source Sans 3",sans-serif;letter-spacing:0;margin:1.9mm 0 0;display:inline-block}
+  .g1>div>.grupo,#perfil h2.tit,#projetos h2.tit,#formacao h2.tit{display:block;font:400 13pt/1.2 "Source Serif 4",serif;letter-spacing:0;color:#6a4d14;margin:3.4mm 0 1.4mm;padding-bottom:.8mm;border-bottom:.5pt solid #b9ab88}
+  h3{font:600 10.4pt/1.3 "Source Sans 3",sans-serif;letter-spacing:0;margin:1.5mm 0 0;display:inline-block}
   .meta{display:inline;color:#5b5f4b;margin-left:2.5mm}
-  .tx,.meta,.form li{font-size:9.9pt;line-height:1.36}
+  .tx,.meta,.form li{font-size:9.7pt;line-height:1.32}
   #perfil .tx{margin:0}
+  #projetos .passo>div{display:grid!important;grid-template-columns:1fr 1fr;gap:1.1mm 8mm}
+  .cab{display:block;grid-column:1/-1;padding:0}.pausa{display:none}
+  .gp{display:contents}.gp .grupo{display:none}#projetos h2.tit{margin-bottom:.5mm}
+  html .fila,html:not(.sem3d) .anda .fila{display:contents;height:auto;padding:0}
+  html .fila li,html:not(.sem3d) .anda .fila li{display:none;position:static;transform:none!important;width:auto;border:0;padding:0}
+  html .fila li.pdf,html:not(.sem3d) .anda .fila li.pdf{display:block}
+  html .fila i,html:not(.sem3d) .anda .fila i{display:none}
+  .ramo,.feito{display:inline;font:400 9.7pt/1.3 "Source Sans 3",sans-serif;color:#23271d;margin:0}
+  .ramo{font-weight:600}.ramo::after{content:". "}
   .form{display:grid;grid-template-columns:1fr 1fr;gap:1mm 8mm}
   .form li{padding:0}.form li+li{border:0}.form b{display:block}
 }
@@ -138,11 +188,11 @@ h3,.passo h2.tit{font-size:clamp(2.5rem,4.6vw,4.9rem);font-weight:310}
 <canvas id="tela" aria-hidden="true"></canvas>
 <img id="foto" src="img/retrato.webp" alt="Retrato de Estela Maillo Horta" width="1002" height="1100" decoding="async">
 <div class="barra" aria-hidden="true"></div>
-<header class="topo"><a href="#inicio">Estela Maillo Horta</a><a href="#perfil">Perfil</a><a href="#competencias">Competências</a><a href="#experiencia">Experiência</a><a href="#formacao">Formação</a><a href="#contato">Contato</a></header>
+<header class="topo"><a href="#inicio">Estela Maillo Horta</a><a href="#perfil">Perfil</a><a href="#projetos">Projetos</a><a href="#competencias">Competências</a><a href="#experiencia">Experiência</a><a href="#formacao">Formação</a><a href="#contato">Contato</a></header>
 
 <main>
 <section class="passo" id="inicio"><div>
-  <h1>Estela<br>Maillo Horta</h1>
+  <h1>Estela <br>Maillo Horta</h1>
   <p class="cargo">Analista de negócios</p>
   <p class="sopdf" hidden><span></span><br>Atuação remota, como PJ, a partir de Porto Alegre</p>
   <div class="acoes"><a class="bt" href="#contato">Entrar em contato</a><a class="lk" href="#experiencia">Ver experiência</a></div>
@@ -151,6 +201,32 @@ h3,.passo h2.tit{font-size:clamp(2.5rem,4.6vw,4.9rem);font-weight:310}
 <section id="perfil" aria-label="Perfil"><div class="passo g1"><div>
   <h2 class="tit">Perfil</h2>
   <p class="tx">Analista de negócios com formação em Engenharia Civil e mais de seis anos de atuação em projetos, operações e gestão. Alia raciocínio analítico a uma visão prática do negócio e tem facilidade para explicar assuntos técnicos a quem decide. Trabalha com autonomia e organização, e adapta-se rápido a setores diferentes.</p>
+</div></div></section>
+
+<section id="projetos" aria-label="Projetos realizados"><div class="passo esteira g1"><div>
+  <div class="cab"><h2 class="tit">Projetos realizados</h2><button type="button" class="pausa">Pausar</button></div>
+  <div class="gp"><h3 class="grupo">Em empresas</h3><ul class="fila" aria-label="Projetos em empresas">
+    <li class=pdf><i></i><div><p class="ramo">Construção civil</p><p class="feito">Organização do sistema de gestão da qualidade em obra atrasada</p></div></li>
+    <li class=pdf><i></i><div><p class="ramo">Construção civil</p><p class="feito">Padronização do sistema de compras em construtora</p></div></li>
+    <li class=pdf><i></i><div><p class="ramo">Energia</p><p class="feito">Padronização de ferramentas de cálculo para projetos de múltiplas disciplinas</p></div></li>
+    <li class=pdf><i></i><div><p class="ramo">Energia</p><p class="feito">Automação da validação de documentos e dos relatórios para clientes, adotada por todo o setor</p></div></li>
+    <li class=pdf><i></i><div><p class="ramo">Energia</p><p class="feito">Detecção de créditos retroativos em faturas, com abertura de nova frente de receita</p></div></li>
+    <li><i></i><div><p class="ramo">Seguros</p><p class="feito">Criação de ferramenta de controle e gestão de clientes</p></div></li>
+    <li class=pdf><i></i><div><p class="ramo">Diferentes ramos</p><p class="feito">Taxonomia e padronização de nomenclaturas em gestão documental</p></div></li>
+    <li class=pdf><i></i><div><p class="ramo">Seguros</p><p class="feito">Leitura e classificação de acervo digital com inteligência artificial</p></div></li>
+    <li><i></i><div><p class="ramo">Seguros</p><p class="feito">Mapeamento e automação de etapas da cotação e da renovação</p></div></li>
+    <li><i></i><div><p class="ramo">Diferentes ramos</p><p class="feito">Padronização de documentos e criação de modelos</p></div></li>
+    <li><i></i><div><p class="ramo">Energia e empresa júnior</p><p class="feito">Formação das equipes que deram continuidade ao trabalho</p></div></li>
+  </ul></div>
+  <div class="gp"><h3 class="grupo">Projetos individuais</h3><ul class="fila" aria-label="Projetos individuais">
+    <li><i></i><div><p class="ramo">Ensino superior</p><p class="feito">Planejamento acadêmico individual para conclusão da graduação</p></div></li>
+    <li><i></i><div><p class="ramo">Atendimento individual</p><p class="feito">Planejamento para entrega de projeto em tempo recorde</p></div></li>
+    <li><i></i><div><p class="ramo">Comércio de equipamentos</p><p class="feito">Levantamento de estoque e sistematização da geração de anúncios</p></div></li>
+    <li><i></i><div><p class="ramo">Comércio de equipamentos</p><p class="feito">Diagnóstico de rotina e orientação em gestão do tempo</p></div></li>
+    <li class=pdf><i></i><div><p class="ramo">Escritório de advocacia</p><p class="feito">Elaboração de projeto completo de organização, padronização e automação</p></div></li>
+    <li><i></i><div><p class="ramo">Atendimento individual</p><p class="feito">Orientação para adoção de sistemas digitais e arquivos em nuvem</p></div></li>
+    <li><i></i><div><p class="ramo">Profissional de saúde</p><p class="feito">Programa de organização da rotina de trabalho</p></div></li>
+  </ul></div>
 </div></div></section>
 
 <section id="competencias"><h2 class="so">Competências</h2>
@@ -187,7 +263,7 @@ precision highp float;precision highp sampler2DArray;
 layout(location=0) in vec4 aS;
 uniform sampler2DArray uT;
 uniform int uA,uB;uniform float uF,uTempo,uAtA,uAtB,uDpr,uGr,uPasse,uPlano,uBri;
-uniform vec2 uRes;uniform vec4 uCA,uCB;/* centro x,y, escala, - */uniform vec4 uRA,uRB;/* giro y, giro x */uniform vec3 uPtr;
+uniform vec4 uK[18];/* cards: x, y, escala, ordem */uniform vec2 uRes;uniform vec4 uCA,uCB;/* centro x,y, escala, - */uniform vec4 uRA,uRB;/* giro y, giro x */uniform vec3 uPtr;
 out float vB;out float vO;
 const float PI=3.14159265;
 float h1(float n){return fract(sin(n*127.1)*43758.5453);}
@@ -195,6 +271,7 @@ float suave(float a,float b,float x){x=clamp((x-a)/(b-a),0.,1.);return x*x*(3.-2
 vec4 tex(int l){return texelFetch(uT,ivec3(gl_VertexID%256,gl_VertexID/256,l),0);}
 vec3 no(int c,float i){float n=c==0?5.:c==1?8.:c==2?10.:c==3?8.:3.;float y=(i-(n-1.)*.5)*(c==4?74.:c==0?54.:34.);return vec3((float(c)-2.)*112.,y,26.*sin(i*2.1+float(c)*1.7));}
 vec3 rota(float u){return vec3(142.*sin(u*.9),64.*sin(u*1.8+.5)+14.*sin(u*.5),104.*cos(u*.9));}
+vec2 gira(vec2 v,float a){float c=cos(a),s=sin(a);return vec2(c*v.x-s*v.y,s*v.x+c*v.y);}
 vec4 cena(int k,float t,float at){
  vec4 s=aS;
  if(k==0){/* abertura: barras de dados que se erguem, com pontos que sobem delas */
@@ -257,6 +334,19 @@ vec4 cena(int k,float t,float at){
   float de=floor((p.x+220.)/110.),c=mod(t*.42,5.2);p.w*=.55+.75*step(de,floor(c)+.5*step(.6,fract(c))+.0);return p;}
  if(k==12){/* formação: capelo com a franja balançando */
   vec4 p=tex(8);p.y+=7.*sin(t*.8);if(p.w<0.){float u=-p.w;float b=.32*sin(t*1.5)*u;p.x+=b*88.;p.z+=.12*sin(t*1.1)*u*70.;p.w=.95;}return p;}
+ if(k==14){/* projetos: cada desenho entra disperso e se arruma ao cruzar a tela; devolve posição de tela */
+  vec4 p=tex(9);int c=int(p.w);float b=fract(p.w);vec4 K=uK[c];
+  if(b>.15){
+   if(c==3){vec2 o=length(p.xy-vec2(-22.,14.))<44.?vec2(-22.,14.):vec2(37.,-31.);p.xy=o+gira(p.xy-o,t*(o.x<0.?.4:-.6));}
+   if(c==7)b+=.45*exp(-pow((p.y-70.+mod(t*38.,180.))/7.,2.));
+   if(c==8)p.xy=gira(p.xy,-t*.35);
+   if(c==17)b+=.55*exp(-pow((p.x+84.-mod(t*64.,210.))/10.,2.));
+   if(p.z>800.){p.z=0.;if(c==12)p.xy=vec2(0.,-8.)+gira(p.xy-vec2(0.,-8.),-t*1.1);if(c==14){p.y=-fract(s.x+t*.5)*44.;p.x*=.35;}if(c==16)p.y+=5.*sin(t*1.7);}}
+  float o=suave(0.,1.,K.w*1.7-s.y*.7),a=.30*sin(t*.5+float(c)*1.9);
+  vec2 P=vec2(p.x*cos(a),p.y)/(1.+p.x*sin(a)/560.);
+  P=mix(vec2(s.x-.5,s.z-.5)*146.+7.*vec2(sin(t+s.w*44.),cos(t*.8+s.x*44.)),P,o);
+  P=K.xy+vec2(P.x,-P.y)*K.z;float f=suave(0.,uRes.x*.05,P.x)*suave(0.,uRes.x*.05,uRes.x-P.x);
+  return vec4(P,.30+.46*K.z,mix(.08+.20*s.w,b,o)*f);}
  /* contato: avião de papel e o rastro da mensagem */
  float ta=t*.60;
  if(s.w<.40){float q=s.x*s.x;vec3 c=rota(ta-.10-q*4.2);float tr=step(.42,fract(q*40.));return vec4(c+(vec3(s.y,s.z,fract(s.w*91.))-.5)*2.2,tr*(.12+.78*(1.-q)));}
@@ -270,7 +360,7 @@ vec3 proj(vec3 p,vec4 r,vec4 c){float cy=cos(r.x),sy=sin(r.x),cx=cos(r.y),sx=sin
 void main(){
  float p=clamp((uF-aS.x*.34)/.66,0.,1.),e=p<.5?4.*p*p*p:1.-pow(-2.*p+2.,3.)*.5;
  vec4 a=p<1.?cena(uA,uTempo,uAtA):vec4(0.),b=p>0.?cena(uB,uTempo,uAtB):vec4(0.);
- vec3 A=proj(a.xyz,uRA,uCA),B=proj(b.xyz,uRB,uCB);vec3 s=mix(A,B,e);
+ vec3 A=uA==14?a.xyz:proj(a.xyz,uRA,uCA),B=uB==14?b.xyz:proj(b.xyz,uRB,uCB);vec3 s=mix(A,B,e);
  float g=sin(p*PI);s.xy+=vec2(aS.y-.5,aS.z-.5)*g*(150.+260.*aS.w)*mix(uCA.z,uCB.z,e)+vec2(sin(aS.w*40.+uTempo),cos(aS.y*40.+uTempo))*g*14.;
  float br=clamp(mix(a.w,b.w,e),0.,1.25);
  vec2 d=s.xy-uPtr.xy;float D=length(d);float q=max(0.,1.-D/(uPtr.z*130.+.001));if(uPtr.z>.01){s.xy+=normalize(d+.001)*q*q*30.*uPtr.z;br+=q*q*.18;}
@@ -321,6 +411,37 @@ const degraus=()=>{const e=[];for(let k=0;k<4;k++){const x0=-165+110*k,h=62+92*k
 const capelo=()=>{const e=[],Y=62,q=150,rot=(x,z)=>[(x-z)*.7071,(x+z)*.7071];e.push([1500,(u,v)=>{const[x,z]=rot((Math.round(u*56)/28-1)*q,(Math.round(v*56)/28-1)*q);return[x,Y,z,.36]}]);const C=[[-q,-q],[q,-q],[q,q],[-q,q]].map(p=>rot(...p));for(let i=0;i<4;i++){const a=C[i],b=C[(i+1)%4];for(const d of[0,-9])e.push(seg([a[0],Y+d,a[1]],[b[0],Y+d,b[1]],.95,2.2));e.push(seg([a[0],Y,a[1]],[a[0],Y-9,a[1]],.9,1.6))}
   for(let k=0;k<22;k++){const y=Y-12-k*4.6,r=94+k*.45;e.push([86,u=>{const a=u*2*PI;return[Math.cos(a)*r,y-(k==21?7*Math.cos(a):0),Math.sin(a)*r,k==21||k==0?.8:.28]}])}
   e.push([60,(u,v)=>{const a=u*2*PI,r=9*Math.sqrt(v);return[Math.cos(a)*r,Y+5,Math.sin(a)*r,1]}]);const[fx,fz]=[C[1][0]*.98,C[1][1]*.98];const[gx,gz]=[q*1.40*.7,q*1.40*.0];e.push(seg([0,Y+4,0],[158,Y+3,86],.95,2));e.push([150,(u,v,w)=>[158+(v-.5)*2.6,Y+2-u*104,86+(w-.5)*2.6,-(.02+u*.98)]],[260,(u,v,w)=>{const r=(3+u*9)*Math.sqrt(v),a=w*2*PI;return[158+Math.cos(a)*r,Y-102-u*46,86+Math.sin(a)*r,-.999]}]);return forma(e)};
+/* projetos: um desenho por card, no espaço de -70 a 70; o número do card vai na parte inteira do brilho */
+const desenhos=()=>{const e=[];let n=0;
+  const ln=(a,b,c,d,br=.8,z=0)=>[Math.hypot(c-a,d-b),u=>[L(a,c,u),L(b,d,u),br,z]],po=(p,br,z)=>p.slice(1).map((q,i)=>ln(...p[i],...q,br,z)),
+  rt=(x,y,w,h,br)=>po([[x,y],[x+w,y],[x+w,y+h],[x,y+h],[x,y]],br),ar=(x,y,r,br=.8,a=0,b=2*PI)=>[r*Math.abs(b-a),u=>[x+r*Math.cos(L(a,b,u)),y+r*Math.sin(L(a,b,u)),br]],
+  polar=(x,y,w,f,br)=>[w,u=>{const a=u*2*PI,r=f(a);return[x+r*Math.cos(a),y+r*Math.sin(a),br]}],
+  gr=(x,y,w,h,nx,ny,br,p)=>[p,(u,v)=>[x+w*Math.round(u*nx)/nx,y+h*Math.round(v*ny)/ny,br]],
+  gente=(x,y,k,br)=>[ar(x,y+20*k,12*k,br),ar(x,y-20*k,22*k,br,0,PI),ln(x-22*k,y-20*k,x+22*k,y-20*k,br)],
+  engr=(x,y,r,d)=>[polar(x,y,r*8,a=>r+4.4*Math.tanh(3.4*Math.cos(d*a)),.84),ar(x,y,r*.34,.7),ar(x,y,r*.70,.3)],
+  doc=(x,y,w,h,br,k=3)=>[...rt(x,y,w,h,br),...Array.from({length:k},(_,i)=>ln(x+w*.18,y+h*(.78-i*.56/Math.max(1,k-1)),x+w*(i==k-1?.56:.82),y+h*(.78-i*.56/Math.max(1,k-1)),br*.6))],
+  fig=(...t)=>{const k=n++,f=t.flatMap(x=>typeof x[0]=='number'?[x]:x),s=f.reduce((a,x)=>a+x[0],0);f.forEach(([w,g])=>e.push([w/s*640,(u,v,x)=>{const[X,Y,b,Z=0]=g(u,v,x);return[X+(v-.5)*1.3*(Z>800?1:1),Y+(x-.5)*1.3,Z,k+Math.min(.98,b)]}]));e.push([360,(u,v)=>[(Math.round(u*11)/5.5-1)*66,(Math.round(v*11)/5.5-1)*66,0,k+.11]])};
+  /* empresas */
+  fig(polar(0,0,420,a=>57+5*Math.cos(14*a),.72),ar(0,0,43,.36),po([[-22,2],[-6,-15],[24,20]],.97),po([[-22,-2],[-6,-19],[24,16]],.97));/* qualidade: selo */
+  fig(po([[-64,46],[-48,46],[-30,-20],[40,-20],[56,28],[-43,28]],.86),ln(-39,12,51,12,.4),ln(-34,-4,45,-4,.4),ln(-14,28,-10,-20,.4),ln(10,28,8,-20,.4),ln(34,28,26,-20,.4),ar(-18,-40,9,.95),ar(28,-40,9,.95));/* compras: carrinho */
+  fig(rt(-42,-64,84,128,.84),rt(-31,28,62,24,.6),ln(6,34,6,46,.97),ln(16,34,24,46,.97),ln(16,46,24,46,.97),...[0,1,2].flatMap(i=>[0,1,2,3].map(j=>rt(-31+i*23,-54+j*19,16,12,i==2&&!j?.97:.46))));/* cálculo: calculadora */
+  fig(engr(-22,14,37,12),engr(37,-31,23,8));/* automação: engrenagens */
+  fig(...[34,52,72,94].map((h,i)=>[...rt(-60+i*31,-62,22,h,.66),gr(-57+i*31,-60,16,h-5,4,Math.round(h/7),.26,60)]),po([[-56,-8],[-24,10],[4,30],[34,54]],.97),po([[16,56],[36,56],[35,37]],.97));/* créditos: barras e seta */
+  fig(rt(-64,-46,128,92,.8),gente(-30,-4,.92,.8),ln(8,22,50,22,.8),ln(8,4,50,4,.45),ln(8,-14,36,-14,.45));/* clientes: ficha */
+  fig(rt(-11,44,22,18,.95),ln(0,44,0,26,.6),ln(-48,26,48,26,.6),...[-48,0,48].flatMap(x=>[ln(x,26,x,14,.6),...rt(x-10,-2,20,16,.82),ln(x,-2,x,-20,.5),ln(x-13,-20,x+13,-20,.5),...[-13,13].flatMap(d=>[ln(x+d,-20,x+d,-34,.5),...rt(x+d-7,-48,14,14,.62)])]));/* nomenclatura: árvore */
+  fig(doc(-50,-64,74,104,.82,6),po([[-38,40],[-38,50],[36,50],[36,-54],[24,-54]],.5),po([[-26,50],[-26,60],[48,60],[48,-44],[36,-44]],.32));/* acervo: folhas varridas */
+  fig(ar(0,0,46,.84,.5,2.75),ar(0,0,46,.84,.5+PI,2.75+PI),po([[-30,21],[-43,18],[-47,32]],.97),po([[30,-21],[43,-18],[47,-32]],.97),...doc(-15,-20,30,40,.6,3));/* cotação e renovação: ciclo */
+  fig(...[-64,-18,28].flatMap(x=>[8,-58].map(y=>doc(x,y,36,50,x<0&&y>0?.95:.66,4))));/* modelos: folhas iguais */
+  fig(gente(0,12,1.1,.95),gente(-44,-8,.8,.55),gente(44,-8,.8,.55),po([[-30,-52],[30,-52]],.7),po([[20,-44],[30,-52],[20,-60]],.8),ln(-30,-52,-30,-44,.5));/* equipe */
+  /* individuais */
+  fig(...[-1,1].flatMap(d=>[po([[0,34],[14*d,43],[38*d,45],[62*d,37],[62*d,-37],[38*d,-29],[14*d,-31],[0,-41]],.84),...[0,1,2,3].map(i=>ln(12*d,26-i*16,52*d,22-i*16+(i?1:1),.42))]),ln(0,34,0,-41,.7));/* estudos: livro */
+  fig(ar(0,-8,48,.84),ar(0,-8,40,.3),rt(-8,48,16,10,.7),ln(0,40,0,48,.7),ln(34,33,42,41,.7),...Array.from({length:12},(_,i)=>{const a=i*PI/6;return ln(33*Math.cos(a),-8+33*Math.sin(a),39*Math.cos(a),-8+39*Math.sin(a),.7)}),ln(0,-8,0,24,.97,900),ln(1,-8,1,24,.97,900),ar(0,-8,4,.97));/* prazo: cronômetro */
+  fig(ln(-62,-64,-62,62,.8),ln(62,-64,62,62,.8),...[-60,-19,22].map(y=>ln(-62,y,62,y,.8)),...[[-54,-60,30,28],[-18,-60,22,20],[12,-60,42,32],[-54,-19,20,32],[-28,-19,36,24],[16,-19,16,16],[38,-19,18,30],[-54,22,40,26],[-6,22,24,34],[26,22,30,20]].map(r=>rt(...r,.5)));/* estoque: prateleiras */
+  fig(po([[-40,62],[40,62]],.84),po([[-40,57],[40,57]],.84),po([[-40,-62],[40,-62]],.84),po([[-40,-57],[40,-57]],.84),...[-1,1].map(d=>po([[32*d,57],[32*d,34],[5*d,0],[32*d,-34],[32*d,-57]],.8)),[110,(u,v)=>{const y=L(6,32,Math.sqrt(v)),w=y/34*26;return[(u*2-1)*w,y,.4]}],[130,(u,v)=>{const q=Math.sqrt(u);return[(v*2-1)*28*q,-55+(1-q)*22,.5]}],[70,u=>[(u-.5)*5,-20,.9,900]]);/* tempo: ampulheta */
+  fig(ln(0,54,0,-54,.8),ln(-3,54,-3,-54,.5),po([[-28,-58],[28,-58]],.84),po([[-18,-54],[18,-54]],.7),ln(-50,38,50,38,.84),ar(0,44,7,.95),...[-50,50].flatMap(x=>[ln(x,38,x-19,-8,.6),ln(x,38,x+19,-8,.6),ln(x-19,-8,x+19,-8,.8),ar(x,-8,19,.8,PI,2*PI)]));/* advocacia: balança */
+  const nuv=[[-36,-8,23],[-8,12,31],[32,-4,27]];fig(polar(0,0,420,a=>Math.max(...nuv.map(([x,y,r])=>{const d=x*Math.cos(a)+y*Math.sin(a),q=d*d-x*x-y*y+r*r;return q<0?0:d+Math.sqrt(q)})),.8).map((v,i)=>i?u=>{const p=v(u);p[1]=Math.max(p[1],-30);return p}:v),ln(0,-24,0,18,.97,900),ln(1.5,-24,1.5,18,.97,900),po([[-12,6],[.7,19],[13,6]],.97,900));/* nuvem */
+  fig(po([[-66,0],[-34,0],[-24,15],[-12,-38],[4,54],[16,-16],[24,0],[66,0]],.9));/* saúde: pulso */
+  return forma(e)};
 const carrega=src=>new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=src});
 const retrato=im=>{const o=new Float32Array(N*4);if(!im)return o;const w=im.width/2,h=im.height,c=document.createElement('canvas');c.width=im.width;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0);const d=x.getImageData(0,0,w*2,h).data,le=(px,py,k)=>{px=Math.max(0,Math.min(w-1.001,px));py=Math.max(0,Math.min(h-1.001,py));const a=px|0,b=py|0,u=px-a,v=py-b,g=(X,Y)=>d[(Y*w*2+X+k*w)*4];return((g(a,b)*(1-u)+g(a+1,b)*u)*(1-v)+(g(a,b+1)*(1-u)+g(a+1,b+1)*u)*v)/255};
  let val=0;for(let k=0;k<w*h;k++)if(d[((k/w|0)*w*2+k%w)*4]>13)val++;let p=Math.sqrt(val/(N*.985)/.866),q=0;
@@ -330,17 +451,31 @@ const retrato=im=>{const o=new Float32Array(N*4);if(!im)return o;const w=im.widt
 /* ---------- webgl ---------- */
 const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s.trim());gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o};
 let pg;try{pg=gl.createProgram();gl.attachShader(pg,sh(gl.VERTEX_SHADER,$('#vs').textContent));gl.attachShader(pg,sh(gl.FRAGMENT_SHADER,$('#fs').textContent));gl.linkProgram(pg);if(!gl.getProgramParameter(pg,gl.LINK_STATUS))throw gl.getProgramInfoLog(pg)}catch(e){console.error(String(e));raiz.classList.add('sem3d');return}
-gl.useProgram(pg);const U={};'uT uA uB uF uTempo uAtA uAtB uDpr uGr uPasse uPlano uBri uRes uCA uCB uRA uRB uPtr'.split(' ').forEach(n=>U[n]=gl.getUniformLocation(pg,n));
+gl.useProgram(pg);const U={};'uT uA uB uF uTempo uAtA uAtB uDpr uGr uPasse uPlano uBri uRes uCA uCB uRA uRB uPtr uK'.split(' ').forEach(n=>U[n]=gl.getUniformLocation(pg,n));
 const sd=new Float32Array(N*4);for(let i=0;i<N*4;i++)sd[i]=R();gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,sd,gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,4,gl.FLOAT,false,0,0);
-gl.bindTexture(gl.TEXTURE_2D_ARRAY,gl.createTexture());gl.texStorage3D(gl.TEXTURE_2D_ARRAY,1,gl.RGBA32F,LG,AL,9);['MIN','MAG'].forEach(f=>gl.texParameteri(gl.TEXTURE_2D_ARRAY,gl['TEXTURE_'+f+'_FILTER'],gl.NEAREST));
+gl.bindTexture(gl.TEXTURE_2D_ARRAY,gl.createTexture());gl.texStorage3D(gl.TEXTURE_2D_ARRAY,1,gl.RGBA32F,LG,AL,10);['MIN','MAG'].forEach(f=>gl.texParameteri(gl.TEXTURE_2D_ARRAY,gl['TEXTURE_'+f+'_FILTER'],gl.NEAREST));
 const poe=(l,d)=>gl.texSubImage3D(gl.TEXTURE_2D_ARRAY,0,0,0,l,LG,AL,1,gl.RGBA,gl.FLOAT,d);
-[[1,cubo],[2,guarda],[3,gente],[4,baloes],[5,torre],[6,predio],[7,degraus],[8,capelo]].forEach(([l,f])=>poe(l,f()));
+[[1,cubo],[2,guarda],[3,gente],[4,baloes],[5,torre],[6,predio],[7,degraus],[8,capelo],[9,desenhos]].forEach(([l,f])=>poe(l,f()));
 /* cenas: giro y, giro x, balanço, escala, dy */
-const C=[[.5,.42,0,1.0,0,.92,.7],[0,0,0,1,0,.70,0],[.35,.50,.10,.94,-10,1.05,1],[-.18,.10,.06,.80,0,.82,.6],[.06,.08,.24,.84,0,1,1],[.0,.36,.12,1.12,18,1,.8],[-.16,.06,.14,.90,0,.85,.45],[.62,.42,.5,1.15,0,.95,.8],[.3,-.16,.35,.96,0,.85,.55],[.62,-.07,.12,.94,0,.95,1],[.50,-.13,.10,.80,-6,.95,.9],[.40,.30,.12,.84,-4,.80,.4],[.12,-.42,.30,.88,6,.78,.4],[.25,.22,.12,1.0,0,.85,.6]];
+const C=[[.5,.42,0,1.0,0,.92,.7],[0,0,0,1,0,.70,0],[0,0,0,1,0,1,.5],[.35,.50,.10,.94,-10,1.05,1],[-.18,.10,.06,.80,0,.82,.6],[.06,.08,.24,.84,0,1,1],[.0,.36,.12,1.12,18,1,.8],[-.16,.06,.14,.90,0,.85,.45],[.62,.42,.5,1.15,0,.95,.8],[.3,-.16,.35,.96,0,.85,.55],[.62,-.07,.12,.94,0,.95,1],[.50,-.13,.10,.80,-6,.95,.9],[.40,.30,.12,.84,-4,.80,.4],[.12,-.42,.30,.88,6,.78,.4],[.25,.22,.12,1.0,0,.85,.6]];
+/* esteira dos projetos: cada linha anda para um lado; arrastar, setas do teclado e pausa */
+const PJ=2,cid=i=>i<PJ?i:i==PJ?14:i-1,est=$('.esteira'),uK=new Float32Array(T('.fila li').length*4),filas=T('.fila').map((ul,r)=>({ul,li:[...ul.children],s:r?-1:1,o:null,v:0,q:false,g:false}));let parada=false,tu=0;
+est.classList.add('anda');$('.pausa').hidden=calmo;$('.pausa').onclick=e=>{parada=!parada;e.target.textContent=parada?'Continuar':'Pausar'};
+filas.forEach(f=>{const u=f.ul,on=(n,fn)=>u.addEventListener(n,fn);u.tabIndex=0;
+ on('pointerenter',e=>{if(e.pointerType=='mouse')f.q=true});on('pointerleave',()=>f.q=false);on('focus',()=>f.q=u.matches(':focus-visible'));on('blur',()=>f.q=false);
+ on('pointerdown',e=>{if(e.button)return;f.g=true;f.x=e.clientX;f.t=e.timeStamp;f.v=0;try{u.setPointerCapture(e.pointerId)}catch(_){}});
+ on('pointermove',e=>{if(!f.g)return;const dx=e.clientX-f.x,q=Math.max(8,e.timeStamp-f.t);f.o-=dx;f.v=-dx/q*1000;f.x=e.clientX;f.t=e.timeStamp;pede()});
+ for(const n of['pointerup','pointercancel'])on(n,()=>{f.g=false;pede()});
+ u.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();f.o+=e.deltaX;pede()}},{passive:false});
+ on('keydown',e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();f.v+=k*f.p*3;pede()}})});
+function anda(ts){const dt=Math.min(.05,Math.max(0,(ts-tu)/1000));tu=ts;const ys=filas.map(f=>f.ul.getBoundingClientRect().top);let k=0;
+ filas.forEach((f,r)=>{if(!f.g){f.v+=((calmo||parada||f.q?0:f.s*(m?30:46))-f.v)*Math.min(1,dt*3);f.o+=f.v*dt}
+  f.li.forEach((e,i)=>{let x=((i*f.p-f.o)%f.l+f.l)%f.l;if(x>f.l-f.p)x-=f.l;e.style.transform=`translate3d(${x.toFixed(2)}px,0,0)`;const cx=x+f.cx;uK.set([cx,ys[r]+f.cy,f.z,calmo?1:Math.min(1,Math.max(0,(f.s>0?W-cx:cx)/(W*.4)))],k++*4)})});
+ gl.uniform4fv(U.uK,uK)}
 let W=0,H=0,d=1,m=false,td=0,t0=0,at=[],ult=-1,px=0,py=0,pf=0,ax=0,ay=0,vis=true,prontos=false;
 const ASP=[505/460];
-function mede(){d=Math.min(innerWidth<1001?1.75:2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;gl.viewport(0,0,cv.width,cv.height);m=W<1001}
-function centro(k){const dir=k>=7&&k<=11,c=C[k],ih=innerHeight;if(m){if(k==0){const top=passos[0].querySelector('h1').getBoundingClientRect().height,livre=ih*.95-top-230;return[W/2,56+livre*.46,Math.min(W*.98/480,livre/450),c[5]]}
+function mede(){d=Math.min(innerWidth<1001?1.75:2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;gl.viewport(0,0,cv.width,cv.height);m=W<1001;filas.forEach(f=>{const e=f.li[0],i=e.firstChild;f.p=e.offsetWidth+14;f.l=f.p*f.li.length;f.o??=-parseFloat(getComputedStyle($('.cab')).paddingLeft);f.cx=e.clientLeft+i.offsetLeft+i.offsetWidth/2;f.cy=e.offsetTop+e.clientTop+i.offsetTop+i.offsetHeight/2;f.z=Math.min(i.offsetWidth,i.offsetHeight)/142})}
+function centro(k){const dir=k>=8&&k<=12,c=C[k],ih=innerHeight;if(k==PJ)return[W/2,ih/2,1,1];if(m){if(k==0){const top=passos[0].querySelector('h1').getBoundingClientRect().height,livre=ih*.95-top-230;return[W/2,56+livre*.46,Math.min(W*.98/480,livre/450),c[5]]}
   if(k==1){const s=Math.min(W*.92/420,ih*.44/(420*ASP[0]));return[W/2,ih*.285,s,c[5]*.86]}return[W/2,ih*.285-c[4]*.6,Math.min(W*.95/480,ih*.43/430)*c[3],c[5]]}
  const s=Math.min(W*.5/440,ih*.88/470);if(k==1){const z=Math.min(W*.52/420,ih*.98/(420*ASP[0]));return[W*.715,ih*.52,z,c[5]]}
  return[W*(dir?.275:.725),ih*.52-c[4]*s,s*c[3],c[5]]}
@@ -349,17 +484,17 @@ function quadro(ts){
  const T=calmo?14:ts/1000,t=alvo();td=calmo?Math.round(t):td+(t-td)*.12;if(Math.abs(t-td)<.0004)td=t;
  const i=Math.min(passos.length-2,Math.floor(td)),f=td-i,n=Math.round(td);
  for(let k=0;k<passos.length;k++){if(Math.abs(td-k)<.75){if(at[k]==null)at[k]=T}else at[k]=null}
- if(n!==ult){ult=n;menu(n)}passos.forEach((p,k)=>p.classList.toggle('on',Math.abs(td-k)<.36));
+ if(n!==ult){ult=n;menu(n)}passos.forEach((p,k)=>p.classList.toggle('on',Math.abs(td-k)<.36&&!((k==1||k==PJ)&&p.firstElementChild.getBoundingClientRect().top<-innerHeight*.05)));if(Math.abs(td-PJ)<1.01)anda(ts);
  raiz.style.setProperty('--p',Math.min(1,scrollY/Math.max(1,raiz.scrollHeight-innerHeight)));
  ax+=(px-ax)*.05;ay+=(py-ay)*.05;
  const G=k=>{const c=C[k],b=calmo?0:k?Math.sin(T*.33+k)*c[2]:T*.06%6.2832;return[c[0]+b+(k==1?0:ax*.13),c[1]+(k==1?0:ay*.07),0,0]};
  const plano=Math.max(0,1-Math.abs(td-1)*1.9);const CA=centro(i),CB=centro(i+1),e=f<.5?4*f*f*f:1-Math.pow(-2*f+2,3)/2;
- gl.uniform1i(U.uT,0);gl.uniform1i(U.uA,i);gl.uniform1i(U.uB,i+1);gl.uniform1f(U.uF,f);gl.uniform1f(U.uTempo,T%3600);gl.uniform1f(U.uAtA,calmo?9:at[i]==null?9:T-at[i]);gl.uniform1f(U.uAtB,calmo?9:at[i+1]==null?0:T-at[i+1]);
+ gl.uniform1i(U.uT,0);gl.uniform1i(U.uA,cid(i));gl.uniform1i(U.uB,cid(i+1));gl.uniform1f(U.uF,f);gl.uniform1f(U.uTempo,T%3600);gl.uniform1f(U.uAtA,calmo?9:at[i]==null?9:T-at[i]);gl.uniform1f(U.uAtB,calmo?9:at[i+1]==null?0:T-at[i+1]);
  gl.uniform1f(U.uDpr,d);gl.uniform1f(U.uPlano,plano*plano*(3-2*plano));gl.uniform2f(U.uRes,W,H);gl.uniform4fv(U.uCA,CA);gl.uniform4fv(U.uCB,CB);gl.uniform4fv(U.uRA,G(i));gl.uniform4fv(U.uRB,G(i+1));pf+=((px||py)&&!m&&!calmo?1-pf:-pf)*.08;gl.uniform3f(U.uPtr,(ax*.5+.5)*W,(ay*.5+.5)*innerHeight,m?0:pf*.8);
  gl.clearColor(31/255,37/255,26/255,1);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.uniform1f(U.uGr,m?1.34:1.18);gl.uniform1f(U.uPasse,0);gl.drawArrays(gl.POINTS,0,N);
  const bri=L(C[i][6],C[i+1][6],e);gl.uniform1f(U.uBri,bri);if(!m&&bri>.02){gl.blendFunc(gl.ONE,gl.ONE);gl.uniform1f(U.uPasse,1);gl.drawArrays(gl.POINTS,0,N>>1)}
  const o=Math.max(0,1-Math.abs(td-1)*2.6),c1=centro(1);foto.style.opacity=(o*o*(3-2*o)).toFixed(3);if(o>0){const w=420*c1[2];foto.style.width=w+'px';foto.style.height=w*ASP[0]+'px';foto.style.transform=`translate(${c1[0]-w/2}px,${c1[1]-w*ASP[0]/2}px)`}
- if(vis&&(!calmo||td!==t||!prontos))requestAnimationFrame(quadro);else vivo=false}
+ if(vis&&(!calmo||td!==t||!prontos||filas.some(f=>Math.abs(f.v)>1)))requestAnimationFrame(quadro);else vivo=false}
 let vivo=false;const pede=()=>{if(!vivo&&vis){vivo=true;requestAnimationFrame(quadro)}};
 addEventListener('scroll',pede,{passive:true});addEventListener('resize',()=>{mede();pede()});document.addEventListener('visibilitychange',()=>{vis=!document.hidden;pede()});
 if(matchMedia('(pointer:fine)').matches)addEventListener('pointermove',e=>{px=e.clientX/innerWidth*2-1;py=e.clientY/innerHeight*2-1});
